@@ -20,14 +20,14 @@
 *  <pre> 
       @Override
       public View getView(int position, View convertView, ViewGroup parent) { ... }
-  </pre>
+   </pre>
 
-      * 第一個是我們的 item 到哪一個位置
-      * 第二個是我們這個 item 所使用的 view
-      * 第三個是我們 item 的 parent
+    * 第一個是我們的 item 到哪一個位置
+    * 第二個是我們這個 item 所使用的 view
+    * 第三個是我們 item 的 parent
   * 一開始會先把目前的 view 抓出來，判斷他是不是被初始化過
-      * 如果有被初始化過，代表著之前就被使用過了，就可以把這個實體化過的 view 傳回去給 listview 了
-      * 接著如果是 null，則透過 inflate 載入 layout 並進行初始化
+    * 如果有被初始化過，代表著之前就被使用過了，就可以把這個實體化過的 view 傳回去給 listview 了
+    * 接著如果是 null，則透過 inflate 載入 layout 並進行初始化
   * <pre>
         @Override
         public View getView(int position, View convertView, ViewGroup parent) {
