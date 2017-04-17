@@ -9,7 +9,7 @@
 * [Reading: Android Processes and Application Life Cycle](https://github.com/Brady31027/Android_Projects/wiki/%5BReading%5D-Processes-and-Application-Life-Cycle)
 * Inter-Process Communication
 
-[ ** Android Network Connections** ]
+[ **Android Network Connections** ]
 
 * HTTP Connection
 
