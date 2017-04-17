@@ -17,10 +17,10 @@
   </pre>
 
 * Override getView() function
-   *  <pre> 
-          @Override
-          public View getView(int position, View convertView, ViewGroup parent) { ... }
-      </pre>
+*  <pre> 
+      @Override
+      public View getView(int position, View convertView, ViewGroup parent) { ... }
+  </pre>
 
       * 第一個是我們的 item 到哪一個位置
       * 第二個是我們這個 item 所使用的 view
