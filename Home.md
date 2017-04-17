@@ -6,4 +6,6 @@
 
 [ **Android Processes & Threads** ]
 
+* Reading: Android Processes and Application Life Cycle
 * Inter-Process Communication
+
