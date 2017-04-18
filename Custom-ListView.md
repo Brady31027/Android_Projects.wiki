@@ -5,9 +5,19 @@
 [Implement the custom list adapter]
 * Example: [ github src](https://github.com/Brady31027/Android_Projects/blob/master/CustomListView/app/src/main/java/com/ojsb/customlistview/CustomListAdapter.java)
 * Extends ArrayAdapter ( some people prefer to extend BaseAdapter -- [ptt](https://www.ptt.cc/bbs/AndroidDev/M.1413996267.A.CC8.html)  )
-* <pre>
+  * [ ArrayAdapter v.s. BaseAdapter ]
+    * BaseAdapter is a generic adapter that allows you to do pretty much whatever you want
+      * BaseAdapter is abstract, so you can't use it directly
+      * You have to do a bit more coding yourself to get it work
+    * ArrayAdapter is a more complete implementation that works well for data in arrays or ArrayLists
+    * CursorAdapter that you should use if your data is in a Cursor
+    * Both of ArrayAdapter and CursorAdapter extend BaseAdapter
+    * Performance of each really depends on how you implement them
+     
+  * We use ArrayAdapter in our example:
+  * <pre>
        class CustomListAdapter extends ArrayAdapter<String> { ... }
-  </pre>
+    </pre>
 * 如果要帶給 List 的資訊很豐富，比方說有 title 和 subtitle，把 String 換成客製化的 class 也行
 * Adapter class constructor
 * <pre>
