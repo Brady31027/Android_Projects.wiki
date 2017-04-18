@@ -15,6 +15,6 @@
 
 [ **Views** ]
 * ListView
-  * Simple ListView
+  * [Simple ListView](https://github.com/Brady31027/Android_Projects/wiki/Simple-ListView)
   * [Custom ListView](https://github.com/Brady31027/Android_Projects/wiki/Custom-ListView)
 
