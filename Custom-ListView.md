@@ -1,3 +1,17 @@
+[Procedure]
+* Create a new CustomAdapter class that extends from ArrayAdapter for Custom objects
+* Override the constructor to save a reference to the context, layout, and data
+* Override the getView() method
+* Inflate the layout as a View object
+* Get the particular Custom object using the position variable as your index
+* Set the different components of the View object to display the data from that Custom object
+* As you did with basic ListViews, instantiate your new adapter and pass with the following
+  * Context
+  * row.xml
+  * myCustomArray
+* Make the ListView use this adapter
+* Return the View you've created
+
 [Design the custom view xml]
 * E.g. app/src/main/res/layout/custom_row.xml (inflate id: R.layout.custom_row)
 * Example: [ github src](https://github.com/Brady31027/Android_Projects/blob/master/CustomListView/app/src/main/res/layout/custom_row.xml)
