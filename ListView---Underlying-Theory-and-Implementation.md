@@ -159,7 +159,7 @@ An inner class of AbsListView。-- [source](http://androidxref.com/7.1.1_r6/xref
           invokeOnItemScrollListener();  
       } ...
       </pre>  
-  * On First Layout
+  * For the First Time Layout
   * <pre>  
        private View fillFromTop(int nextTop) {  
           mFirstPosition = Math.min(mFirstPosition, mSelectedPosition);  
@@ -237,5 +237,26 @@ An inner class of AbsListView。-- [source](http://androidxref.com/7.1.1_r6/xref
          return child;  
        } 
       </pre>  
-      *  第一次 Layout scrapView 也是 null，會走到 mAdapter.getView() 做 View.inflate(); ...
+      *  第一次 Layout scrapView 也是 null，會走到 mAdapter.getView() 做 View.inflate();
       *  換句話說，第一次 Layout，所有的 View 都是 LayoutInflater 的 inflate() 動態開出來的
+
+    * For the Second Time Layout and Afterwards  
+      * @ protected void layoutChildren()
+        * getChildCount() 回傳目前的 view count != 0，而是 ListView 中螢幕可以顯示的 View 數量
+        * 因為 data source 沒有改變，所以 layoutChildren() 還是會 call fillActiveViews()
+        * <pre> 
+            if (dataChanged) {  
+              for (int i = 0; i < childCount; i++) {  
+                recycleBin.addScrapView(getChildAt(i));  
+                  if (ViewDebug.TRACE_RECYCLER) {  
+                      ViewDebug.trace(getChildAt(i), ViewDebug.RecyclerTraceType.MOVE_TO_SCRAP_HEAP, index, i);  
+                  }  
+              }  
+           } else {  
+              recycleBin.fillActiveViews(childCount, firstPosition);  
+           }   
+          </pre>  
+        * 因为目前 ListView 中已經有 view 了，所以所有的 view 都會存到 RecycleBin 的 mActiveViews[]
+        * detachAllViewsFromParent() 又把所有 ListView 中的 view 全部清掉
+          * 保證第二次 Layout 不會產生一份重複的數據
+          * restore 時因為是從 mActiveView[] 取 view，不用重新 inflate，因此不太傷 performance
