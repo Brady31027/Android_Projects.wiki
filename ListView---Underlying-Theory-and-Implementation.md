@@ -1,0 +1,47 @@
+* 繼承關係
+<pre>
+              View
+               |
+            ViewGroup
+               |
+           AdapterView
+               |
+           AbsListView
+            /      \
+        ListView   GridView
+</pre>
+
+* 淺談 Adapter
+
+ListView 用來顯示大量數據，但是 ListView 本身只負責 "顯示" 和 "互動 (EventListener)"，並不關心 data 來自何方。  
+Adapter 是 ListView 和 data 間的橋梁 -- Adapter 負責存取 data (e.g. sqlite, array, set, hash...etc)。  
+Adapter 是一個 interface，底層實作根據需求可以是 ArrayAdapter、CursorAdapter、或是 BaseAdapter。  
+  
+Figure 1. [reference](http://blog.csdn.net/guolin_blog/article/details/44996879)
+
+![Image of Adapter](http://img.blog.csdn.net/20150719202924532?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQv/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/SouthEast)
+
+* 淺談 RecycleBin  
+
+RecycleBin 的目的是在大量資料灌進來的時候，framework 不會開出所有的 view，造成 OOM。  
+An inner class of AbsListView。-- [source](http://androidxref.com/7.1.1_r6/xref/frameworks/base/core/java/android/widget/AbsListView.java#6557)  
+註解說明  
+<pre>
+/** 
+ * The RecycleBin facilitates reuse of views across layouts. The RecycleBin 
+ * has two levels of storage: ActiveViews and ScrapViews. ActiveViews are 
+ * those views which were onscreen at the start of a layout. By 
+ * construction, they are displaying current information. At the end of 
+ * layout, all views in ActiveViews are demoted to ScrapViews. ScrapViews 
+ * are old views that could potentially be used by the adapter to avoid 
+ * allocating views unnecessarily. 
+ */
+</pre>
+  
+幾個 function 說明:
+  *  void fillActiveViews(int childCount, int firstActivePosition)
+    * Fill ActiveViews with all of the children of the AbsListView
+  *  View getActiveView(int position)
+  *  void addScrapView(View scrap)
+  *  View getScrapView(int position) 
+  *  public void setViewTypeCount(int viewTypeCount)
