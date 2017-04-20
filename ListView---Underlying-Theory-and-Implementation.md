@@ -57,4 +57,10 @@ An inner class of AbsListView。-- [source](http://androidxref.com/7.1.1_r6/xref
      * 直接從 mCurrentScrap[] 尾部取一個 scrap view 並回傳 
   *  public void setViewTypeCount(int viewTypeCount)
      * Adapter 可以 override getViewTypeCount() 来表示 ListView 中有幾種類型的 data
-     * setViewTypeCount()方法的作用就是為美中類型的 data 單獨啟用一個 RecycleBin
+     * setViewTypeCount()方法的作用就是為每種類型的 data 單獨啟用一個 RecycleBin
+
+* (List)View Traversal
+  * onMeasure() 用於測量 View 的大小
+  * onLayout() 用於確定 View 的布局
+  * onDraw() 用於將 View 畫到介面上
+  * ListView 大部分 feature 都在 onLayout() 中進行，onMeasure() / onDraw() 和其他 Widget 比起來並沒有什麼特別
