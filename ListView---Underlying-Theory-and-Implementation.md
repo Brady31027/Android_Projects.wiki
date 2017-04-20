@@ -40,8 +40,21 @@ An inner class of AbsListView。-- [source](http://androidxref.com/7.1.1_r6/xref
   
 幾個 function 說明:
   *  void fillActiveViews(int childCount, int firstActivePosition)
-    * Fill ActiveViews with all of the children of the AbsListView
+     * Fill ActiveViews with all of the children of the AbsListView
+     * 將 ListView 中的指定元素存到 mActiveViews 中
   *  View getActiveView(int position)
+     * Get the view corresponding to the specified position
+     * This view will be removed from mActiveViews if it is found
+     * 和 fillActiveViews()是相反的，用於從 mActiveViews 中獲取 View
+     * mActiveViews 中的 View 不能重複使用 -- get 到就 remove
   *  void addScrapView(View scrap)
+     * Put a view into the ScapViews list. These views are un-ordered.
+     * 例如某個 View 移出螢幕，就使用 addScrapView() 將這個 View 存到 mScrapViews 和 mCurrentScrap
+       * 若 mViewTypeCount == 1，丟到 mCurrentScrap[]
+       * 若 mViewTypeCount != 1，丟到 mScrapViews[]
   *  View getScrapView(int position) 
+     * Return a view from the ScrapViews collection. These are un-ordered
+     * 直接從 mCurrentScrap[] 尾部取一個 scrap view 並回傳 
   *  public void setViewTypeCount(int viewTypeCount)
+     * Adapter 可以 override getViewTypeCount() 来表示 ListView 中有幾種類型的 data
+     * setViewTypeCount()方法的作用就是為美中類型的 data 單獨啟用一個 RecycleBin
