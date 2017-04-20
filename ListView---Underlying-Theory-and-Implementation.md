@@ -1,4 +1,4 @@
-* 繼承關係
+* ### 繼承關係
 <pre>
               View
                |
@@ -21,7 +21,7 @@ Figure 1. [reference](http://blog.csdn.net/guolin_blog/article/details/44996879)
 
 ![Image of Adapter](http://img.blog.csdn.net/20150719202924532?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQv/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/SouthEast)
 
-* 淺談 RecycleBin  
+* ### 淺談 RecycleBin  
 
 RecycleBin 的目的是在大量資料灌進來的時候，framework 不會開出所有的 view，造成 OOM。  
 An inner class of AbsListView。-- [source](http://androidxref.com/7.1.1_r6/xref/frameworks/base/core/java/android/widget/AbsListView.java#6557)  
@@ -59,8 +59,38 @@ An inner class of AbsListView。-- [source](http://androidxref.com/7.1.1_r6/xref
      * Adapter 可以 override getViewTypeCount() 来表示 ListView 中有幾種類型的 data
      * setViewTypeCount()方法的作用就是為每種類型的 data 單獨啟用一個 RecycleBin
 
-* (List)View Traversal
+* ### (List)View Traversal
+  * Figure 2 -- [reference](http://blog.csdn.net/androiddevelop/article/details/8547077)  
+    ![Image of ListView view traversal](http://img.my.csdn.net/uploads/201301/27/1359294305_6777.png)
   * onMeasure() 用於測量 View 的大小
   * onLayout() 用於確定 View 的布局
   * onDraw() 用於將 View 畫到介面上
   * ListView 大部分 feature 都在 onLayout() 中進行，onMeasure() / onDraw() 和其他 Widget 比起來並沒有什麼特別
+  * onLayout() [implementation](http://androidxref.com/7.1.1_r6/xref/frameworks/base/core/java/android/widget/AbsListView.java#2149) 
+  *  <pre>
+     @Override  
+     protected void onLayout(boolean changed, int l, int t, int r, int b) {  
+        super.onLayout(changed, l, t, r, b);  
+        mInLayout = true;  
+        if (changed) {  
+              int childCount = getChildCount();  
+              for (int i = 0; i < childCount; i++) {  
+                  getChildAt(i).forceLayout();  
+              }  
+              mRecycler.markChildrenDirty();  
+        }  
+        layoutChildren();  
+        mInLayout = false;  
+     }  
+    </pre> 
+   
+    * 若 changed == true，表示所有子布局(child views) 都重畫(forceLayout)  
+ 
+    * <pre>  
+         mPrivateFlags |= PFLAG_FORCE_LAYOUT;
+         mPrivateFlags |= PFLAG_INVALIDATED;
+      </pre>    
+    * layoutChildren() 用於 re-layout -- implementation 在 [ListView.java](http://androidxref.com/7.1.1_r6/xref/frameworks/base/core/java/android/widget/ListView.java#1542)  
+
+
+    
