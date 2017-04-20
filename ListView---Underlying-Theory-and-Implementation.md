@@ -92,5 +92,150 @@ An inner class of AbsListView。-- [source](http://androidxref.com/7.1.1_r6/xref
       </pre>    
     * layoutChildren() 用於 re-layout -- implementation 在 [ListView.java](http://androidxref.com/7.1.1_r6/xref/frameworks/base/core/java/android/widget/ListView.java#1542)  
 
+    * <pre>  
+        @Override  
+        protected void layoutChildren() {  
+              ...
+        try {  
+            super.layoutChildren();    
+            invalidate();  
+            ...
+            int childCount = getChildCount();  
+            ...
+            boolean dataChanged = mDataChanged;  
+            if (dataChanged) {  
+                handleDataChanged();  
+            }  
+            ...
+            // 把所有child view 家到 RecycleBin
+            // dataChanged -> 放到 scrapViews[]
+            // !dataChanged -> 放到 activeViews[]
+            // dataChanged 只有在 data source 改變的情况下才會變 true
+            final int firstPosition = mFirstPosition;  
+            final RecycleBin recycleBin = mRecycler;  
+  
+            // Don't put header or footer views into the Recycler. Those are already cached in mHeaderViews
+            if (dataChanged) {  
+                for (int i = 0; i < childCount; i++) {  
+                   recycleBin.addScrapView(getChildAt(i), firstPosition+i);  
+                }  
+           } else {  
+                recycleBin.fillActiveViews(childCount, firstPosition);  
+           }  
+           ...
+  
+           // Clear out old views  
+           detachAllViewsFromParent();  
+           recycleBin.removeSkippedScrap();  
+  
+           switch (mLayoutMode) {    
+              ...  
+              default:  
+              if (childCount == 0) {  // first layout
+                  if (!mStackFromBottom) {  
+                      final int position = lookForSelectablePosition(0, true);  
+                      setSelectedPositionInt(position);  
+                      sel = fillFromTop(childrenTop);  
+                  } else {  
+                      final int position = lookForSelectablePosition(mItemCount - 1, false);  
+                      setSelectedPositionInt(position);  
+                      sel = fillUp(mItemCount - 1, childrenBottom);  
+                  }  
+              } else {   // ! first layout
+                  if (mSelectedPosition >= 0 && mSelectedPosition < mItemCount) {  
+                      sel = fillSpecific(mSelectedPosition, oldSel == null ? childrenTop : oldSel.getTop());  
+                  } else if (mFirstPosition < mItemCount) {  
+                      sel = fillSpecific(mFirstPosition, oldFirst == null ? childrenTop : oldFirst.getTop());  
+                  } else {  
+                      sel = fillSpecific(0, childrenTop);  
+                  }  
+              }  
+              break;  
+          }  
+  
+          // Flush any cached views that did not get reused above  
+          recycleBin.scrapActiveViews();  
+          ...
+          invokeOnItemScrollListener();  
+      } ...
+      </pre>  
+  * On First Layout
+  * <pre>  
+       private View fillFromTop(int nextTop) {  
+          mFirstPosition = Math.min(mFirstPosition, mSelectedPosition);  
+          mFirstPosition = Math.min(mFirstPosition, mItemCount - 1);  
+          if (mFirstPosition < 0) {  
+             mFirstPosition = 0;  
+          }  
+         return fillDown(mFirstPosition, nextTop);  
+       } 
+    </pre>  
+    * fillFromTop() 會轉 call fillDown()   
+  * <pre>  
+       private View fillDown(int pos, int nextTop) {  
+          View selectedView = null;  
+          int end = (getBottom() - getTop()) - mListPadding.bottom;  
+          while (nextTop < end && pos < mItemCount) {  
+             // is this the selected item?  
+             boolean selected = pos == mSelectedPosition;  
+             View child = makeAndAddView(pos, nextTop, true, mListPadding.left, selected);  
+             nextTop = child.getBottom() + mDividerHeight;  
+             if (selected) {  
+                selectedView = child;  
+             }  
+             pos++;  
+          }  
+          return selectedView;  
+       } 
+    </pre>  
 
-    
+    * 每次 while loop，pos 都會加1，nextTop 也會增加，當 nextTop > end，就表示 view 已經超過螢幕
+    * 若 pos >= mItemCount，就表示 Adapter 中的元素都 traverse 完了
+    * 上面兩種條件都會跳出 while loop  
+    * 每次 loop 都會 call 到 makeAndAddView()
+    * <pre>  
+        private View makeAndAddView(int position, int y, boolean flow, int childrenLeft, boolean selected) {  
+            View child;  
+            if (!mDataChanged) {  
+               // Try to use an exsiting view for this position  
+               child = mRecycler.getActiveView(position);  
+               if (child != null) {   
+                   setupChild(child, position, y, flow, childrenLeft, selected, true);  
+                   return child;  
+               }  
+            }  // ! mDataChanged
+            // Make a new view for this position, or convert an unused view if possible  
+            child = obtainView(position, mIsScrap);  
+            setupChild(child, position, y, flow, childrenLeft, selected, mIsScrap[0]);  
+            return child;  
+       } 
+      </pre>     
+    * 第一次 Layout 時 getActiveView() 會回傳 null，往下走到 obtainView()
+    * <pre>  
+        View obtainView(int position, boolean[] isScrap) {  
+           isScrap[0] = false;  
+           View scrapView;  
+           scrapView = mRecycler.getScrapView(position);  
+           View child;  
+           if (scrapView != null) {  
+             child = mAdapter.getView(position, scrapView, this);  
+             if (child != scrapView) {  
+                mRecycler.addScrapView(scrapView);  
+                if (mCacheColorHint != 0) {  
+                   child.setDrawingCacheBackgroundColor(mCacheColorHint);  
+                } // mCacheColorHint  
+             } else {  // child == scrapView
+                isScrap[0] = true;  
+                dispatchFinishTemporaryDetach(child);  
+             }  
+          } else { // scrapView == null  
+            child = mAdapter.getView(position, null, this);  
+            if (mCacheColorHint != 0) {  
+                child.setDrawingCacheBackgroundColor(mCacheColorHint);  
+            }  
+          }  
+         return child;  
+       } 
+      </pre>  
+      *  第一次 Layout scrapView 也是 null，會走到 mAdapter.getView() 做 View.inflate(); ...
+      *  換句話說，第一次 Layout，所有的 View 都是 LayoutInflater 的 inflate() 動態開出來的
