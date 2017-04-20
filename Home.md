@@ -15,7 +15,7 @@
 
 [ **Views** ]
 * ListView
-  * Underlying Theory and Implementation
+  * [Underlying Theory and Implementation](https://github.com/Brady31027/Android_Projects/wiki/ListView---Underlying-Theory-and-Implementation)
   * [Simple ListView](https://github.com/Brady31027/Android_Projects/wiki/Simple-ListView)
   * [Custom ListView](https://github.com/Brady31027/Android_Projects/wiki/Custom-ListView)
 * Comparison
