@@ -377,3 +377,214 @@ An inner class of AbsListView。-- [source](http://androidxref.com/7.1.1_r6/xref
                 * 第二次 layout 時有 call 過 detachAllViewsFromParent()
                   * 所有的 view 都變成 detached，所以用 attachViewToParent() 重新 attach
 
+* ### 滑動事件處理
+![Image of gesture sliding](http://img.blog.csdn.net/20150719213754421?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQv/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/SouthEast)
+  * 滑動時動態載入其他 List Row
+  * AbsListView::onTouchEvent()
+  * <pre> 
+       @Override  
+       public boolean onTouchEvent(MotionEvent ev) {  
+          final int action = ev.getAction();  
+          ...
+          switch (action & MotionEvent.ACTION_MASK) {  
+            case MotionEvent.ACTION_DOWN: {  
+               ...
+            }  
+            case MotionEvent.ACTION_MOVE: {  
+               ...
+            }  
+            case MotionEvent.ACTION_UP: {  
+               ...
+            }
+            case MotionEvent.ACTION_CANCEL: {  
+               ...
+            }  
+            case MotionEvent.ACTION_POINTER_UP: {  
+               ...
+            }   
+       }   
+    </pre>  
+   * 動態載入List Row 普遍對應到 ACTION_MOVE
+   * <pre>  
+       case MotionEvent.ACTION_MOVE: {  
+          final int pointerIndex = ev.findPointerIndex(mActivePointerId);  
+          final int y = (int) ev.getY(pointerIndex);  
+          deltaY = y - mMotionY;  
+          switch (mTouchMode) {  
+              case TOUCH_MODE_DOWN:  
+              case TOUCH_MODE_TAP:  
+              case TOUCH_MODE_DONE_WAITING:  
+                  // Check if we have moved far enough that it looks more like a scroll than a tap  
+                  startScrollIfNeeded(deltaY);  
+                  break;  
+              case TOUCH_MODE_SCROLL:  
+                 if (y != mLastY) {  
+                    deltaY -= mMotionCorrection;  
+                    int incrementalDeltaY = mLastY != Integer.MIN_VALUE ? y - mLastY : deltaY;  
+                    // No need to do all this work if we're not going to move anyway  
+                    boolean atEdge = false;  
+                    if (incrementalDeltaY != 0) {  
+                        atEdge = trackMotionScroll(deltaY, incrementalDeltaY);  
+                    }  
+                    // Check to see if we have bumped into the scroll limit  
+                    if (atEdge && getChildCount() > 0) {  
+                        // Treat this like we're starting a new scroll from the current position. 
+                        // This will let the user start scrolling back into content immediately. 
+                        int motionPosition = findMotionRow(y);  
+                        if (motionPosition >= 0) {  
+                            final View motionView = getChildAt(motionPosition - mFirstPosition);  
+                            mMotionViewOriginalTop = motionView.getTop();  
+                        }  
+                        mMotionY = y;  
+                        mMotionPosition = motionPosition;  
+                        invalidate();  
+                    }  
+                    mLastY = y;  
+                }  
+                break;  
+            }  
+            break;  
+        }  
+     </pre>  
+       * 當手指在螢幕上滑動時，TouchMode 應是 TOUCH_MODE_SCROLL
+       * TOUCH_MODE_SCROLL 會 call trackMotionScroll()
+         * 只要在螢幕上稍有移動，trackMotionScroll() 就會被 call
+         * 一系列的手勢滑動，trackMotionScroll() 就會被 call 多次
+       * <pre> 
+           boolean trackMotionScroll(int deltaY, int incrementalDeltaY) {  
+             final int childCount = getChildCount();  
+             if (childCount == 0) {  
+                 return true;  
+             }  
+             final int firstTop = getChildAt(0).getTop();  
+             final int lastBottom = getChildAt(childCount - 1).getBottom();  
+             final Rect listPadding = mListPadding;  
+             final int spaceAbove = listPadding.top - firstTop;  
+             final int end = getHeight() - listPadding.bottom;  
+             final int spaceBelow = lastBottom - end;  
+             final int height = getHeight() - getPaddingBottom() - getPaddingTop();  
+             if (deltaY < 0) {  
+                deltaY = Math.max(-(height - 1), deltaY);  
+             } else {  
+                deltaY = Math.min(height - 1, deltaY);  
+             }  
+             if (incrementalDeltaY < 0) {  
+                incrementalDeltaY = Math.max(-(height - 1), incrementalDeltaY);  
+             } else {  
+                incrementalDeltaY = Math.min(height - 1, incrementalDeltaY);  
+             }  
+             final int firstPosition = mFirstPosition;  
+             if (firstPosition == 0 && firstTop >= listPadding.top && deltaY >= 0) {  
+                // Don't need to move views down if the top of the first position is already visible  
+                return true;  
+             }  
+             if (firstPosition + childCount == mItemCount && lastBottom <= end && deltaY <= 0) {  
+               // Don't need to move views up if the bottom of the last position is already visible  
+               return true;  
+             }  
+             final boolean down = incrementalDeltaY < 0;  
+             final boolean inTouchMode = isInTouchMode();  
+             if (inTouchMode) {  
+               hideSelector();  
+             }  
+             final int headerViewsCount = getHeaderViewsCount();  
+             final int footerViewsStart = mItemCount - getFooterViewsCount();  
+             int start = 0;  
+             int count = 0;  
+             if (down) {  
+                final int top = listPadding.top - incrementalDeltaY;  
+                for (int i = 0; i < childCount; i++) {  
+                  final View child = getChildAt(i);  
+                  if (child.getBottom() >= top) {  
+                    break;  
+                  } else {  
+                      count++;  
+                      int position = firstPosition + i;  
+                      if (position >= headerViewsCount && position < footerViewsStart) {  
+                        mRecycler.addScrapView(child);  
+                      }  
+                  }  // else
+                } // for
+             } else {  // ! down
+                 final int bottom = getHeight() - listPadding.bottom - incrementalDeltaY;  
+                 for (int i = childCount - 1; i >= 0; i--) {  
+                   final View child = getChildAt(i);  
+                   if (child.getTop() <= bottom) {  
+                      break;  
+                   } else {  
+                      start = i;  
+                      count++;  
+                      int position = firstPosition + i;  
+                      if (position >= headerViewsCount && position < footerViewsStart) {  
+                         mRecycler.addScrapView(child);  
+                      }  
+                  } // else  
+                } // for  
+             }  // ! down
+             mMotionViewNewTop = mMotionViewOriginalTop + deltaY;  
+             mBlockLayoutRequests = true;  
+             if (count > 0) {  
+                detachViewsFromParent(start, count);  
+             }  
+             offsetChildrenTopAndBottom(incrementalDeltaY);  
+             if (down) {  
+                mFirstPosition += count;  
+             }  
+             invalidate();  
+             final int absIncrementalDeltaY = Math.abs(incrementalDeltaY);  
+             if (spaceAbove < absIncrementalDeltaY || spaceBelow < absIncrementalDeltaY) {  
+                 fillGap(down);  
+             }  
+             if (!inTouchMode && mSelectedPosition != INVALID_POSITION) {  
+                final int childIndex = mSelectedPosition - mFirstPosition;  
+                if (childIndex >= 0 && childIndex < getChildCount()) {  
+                    positionSelector(getChildAt(childIndex));  
+                }  
+             }  
+             mBlockLayoutRequests = false;  
+             invokeOnItemScrollListener();  
+             awakenScrollBars();  
+             return false;  
+           }  
+    </pre>  
+  
+    * deltaY 表示從一開始手指按下的位置到現在手指的位置間的距離
+    * incrementalDeltaY 表示和上次 event 發生時手指在Y方向上的位置的距離 ( 一系列的動作會觸發多次 event )
+      * incrementalDeltaY 的正負值可以判斷往上或是往下滑動
+        * 如果 incrementalDeltaY < 0，表示向下滑動
+        * 如果 incrementalDeltaY > 0，表示向上滑動
+    * Checking boundary
+        * 當 ListView 向下滑動，一個 for loop 由上往下判斷 view 是否在螢幕中
+          * 若 view 的 bottom < top，表示 view 已經離開螢幕，call addScrapView()
+        * 當 ListView 向上滑動，一個 for loop 由下往上判斷 view 是否在螢幕中
+          * 若 view 的 top > bottom，表示 view 已經離開螢幕，call addScrapView()
+        * count 被用來統計有多少 view 被移出畫面
+          * detach $count 個 view
+    * call offsetChildrenTopAndBottom() 重新整理 view 的位置 (list 滾動效果)
+    * 若 ListView 中最後一個 view 的bottom 或第一個 view 的 top 進入螢幕中
+      * call fillGap() 来載入更多 data
+      * fillGap() 是一個 abstract function，真正實作在 ListView.java
+      * <pre> 
+          void fillGap(boolean down) {  
+            final int count = getChildCount();  
+            if (down) {  
+               final int startOffset = count > 0 ? getChildAt(count - 1).getBottom()+mDividerHeight: getListPaddingTop();  
+               fillDown(mFirstPosition + count, startOffset);  
+               correctTooHigh(getChildCount());  
+            } else {  
+               final int startOffset = count > 0 ? getChildAt(0).getTop() - mDividerHeight :  
+               getHeight() - getListPaddingBottom();  
+               fillUp(mFirstPosition - 1, startOffset);  
+               correctTooLow(getChildCount());  
+            }  
+          }  
+        </pre>  
+      * fillUp() 又會 call makeAndAddView()
+      * makeAndAddView()
+         * Try to get view by calling getActiveView()，會回傳 null
+           * 因為根據 RecycleBin 的機制，mActiveViews 不能重複利用
+         * getActiveView() 拿不到 view，繼續 call obtainView()
+      * obtainView 找 view 的原則
+         * getScrapView()
+         * Inflate a new view
+         * getScrapView 會傳回 view，因為 trackMotionScroll() 時丟進去不少 view 到 scrapView[]
