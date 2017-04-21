@@ -260,3 +260,120 @@ An inner class of AbsListView。-- [source](http://androidxref.com/7.1.1_r6/xref
         * detachAllViewsFromParent() 又把所有 ListView 中的 view 全部清掉
           * 保證第二次 Layout 不會產生一份重複的數據
           * restore 時因為是從 mActiveView[] 取 view，不用重新 inflate，因此不太傷 performance
+        * 根據 mLayoutMode 的判斷
+        * <pre>  
+            default:  
+               if (childCount == 0) {  
+                   if (!mStackFromBottom) {  
+                       final int position = lookForSelectablePosition(0, true);  
+                       setSelectedPositionInt(position);  
+                       sel = fillFromTop(childrenTop);  
+                   } else {  // mStackFromBottom
+                       final int position = lookForSelectablePosition(mItemCount - 1, false);  
+                       setSelectedPositionInt(position);  
+                       sel = fillUp(mItemCount - 1, childrenBottom);  
+                   }  
+               } else {  
+                    if (mSelectedPosition >= 0 && mSelectedPosition < mItemCount) {  
+                        sel = fillSpecific(mSelectedPosition, oldSel == null ? childrenTop : oldSel.getTop());  
+                    } else if (mFirstPosition < mItemCount) {  
+                        sel = fillSpecific(mFirstPosition, oldFirst == null ? childrenTop : oldFirst.getTop());  
+                    } else {  
+                        sel = fillSpecific(0, childrenTop);  
+                    }  
+               }  
+               break;  
+            }  
+          </pre>  
+           * mSelectedPosition 應 == -1
+           * mFirstPosition < mItemCount 成立
+             * mFirstPosition 初始為 0，只要 adapter有 data 就成立
+             * 轉 call fillSpecific()
+           * <pre>  
+                private View fillSpecific(int position, int top) {  
+                  boolean tempIsSelected = position == mSelectedPosition;  
+                  View temp = makeAndAddView(position, top, true, mListPadding.left, tempIsSelected);  
+                  // Possibly changed again in fillUp if we add rows above this one.  
+                  mFirstPosition = position;  
+                  View above;  
+                  View below;  
+                  final int dividerHeight = mDividerHeight;  
+                  if (!mStackFromBottom) {  
+                     above = fillUp(position - 1, temp.getTop() - dividerHeight);  
+                     // This will correct for the top of the first view not touching the top of the list  
+                     adjustViewsUpOrDown();  
+                     below = fillDown(position + 1, temp.getBottom() + dividerHeight);  
+                     int childCount = getChildCount();  
+                     if (childCount > 0) {  
+                       correctTooHigh(childCount);  
+                     }  
+                  } else {  // mStackFromBottom
+                    below = fillDown(position + 1, temp.getBottom() + dividerHeight);  
+                    // This will correct for the bottom of the last view not touching the bottom of the list  
+                    adjustViewsUpOrDown();  
+                    above = fillUp(position - 1, temp.getTop() - dividerHeight);  
+                    int childCount = getChildCount();  
+                    if (childCount > 0) {  
+                       correctTooLow(childCount);  
+                    }  
+                 }  
+                 if (tempIsSelected) {  
+                    return temp;  
+                 } else if (above != null) {  
+                    return above;  
+                 } else {  
+                    return below;  
+                 }  
+             } 
+             </pre>  
+            * 和 fillUp()、fillDown()差不多，主要的區別在於 fillSpecific() 會先把指定的 view 載到螢幕上
+            * 之後再載入指定的 view 往上或往下的其它 view
+            * 因為傳入的 view 是 mFirstPosition，就是第一個 view，所以這裡基本就是 fillDown()
+         * fillSpecific() 第二行又會 call 進 makeAndAddView()
+         * <pre>  
+             private View makeAndAddView(int position, int y, boolean flow, int childrenLeft, boolean selected) {  
+                View child;  
+                if (!mDataChanged) {  
+                   // Try to use an exsiting view for this position  
+                   child = mRecycler.getActiveView(position);  
+                   if (child != null) {  
+                     // Found it -- we're using an existing child. This just needs to be positioned  
+                     setupChild(child, position, y, flow, childrenLeft, selected, true);  
+                     return child;  
+                   }  
+                }  
+                // Make a new view for this position, or convert an unused view if possible  
+                child = obtainView(position, mIsScrap);  
+                // This needs to be positioned and measured  
+                setupChild(child, position, y, flow, childrenLeft, selected, mIsScrap[0]);  
+                return child;  
+           } 
+           </pre>  
+             * 這時 mRecycler.getActiveView() 就可以取到 view
+               * 之前由 RecycleBin.fillActiveViews() 存入的
+               * 不會 call 進 obtainView()，而是直接 call setupChild(..., true)
+                  * setupChild()最後一個參數是 true，表示這個 view 之前被回收過
+                  * 在 setupChild() 中有相對應的判斷
+                    * final boolean needToMeasure = !recycled || updateChildSelected || child.isLayoutRequested(); 
+           * 根據傳進 setupChild() 的參數判斷是否需要重新 measure
+           * <pre>  
+               if ((recycled && !p.forceAdd) || (p.recycledHeaderFooter &&  
+                   p.viewType == AdapterView.ITEM_VIEW_TYPE_HEADER_OR_FOOTER)) {  
+                     attachViewToParent(child, flowDown ? -1 : 0, p);  
+               } else {  
+                   p.forceAdd = false;  
+                   if (p.viewType == AdapterView.ITEM_VIEW_TYPE_HEADER_OR_FOOTER) {  
+                       p.recycledHeaderFooter = true;  
+                   }  
+                   addViewInLayout(child, flowDown ? -1 : 0, p, true);  
+               }  
+             </pre>  
+            * 若需要重新 measure (如第一次 Layout)
+              * addViewInLayout()
+                * 向 ViewGroup 添加一個新的 view
+            * 若不需重新 measure (如第二次 Layout)
+              * attachViewToParent()
+                * 將之前 detach 的 view 重新 attach 到 ViewGroup 上
+                * 第二次 layout 時有 call 過 detachAllViewsFromParent()
+                  * 所有的 view 都變成 detached，所以用 attachViewToParent() 重新 attach
+
