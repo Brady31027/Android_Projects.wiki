@@ -546,8 +546,7 @@ An inner class of AbsListView。-- [source](http://androidxref.com/7.1.1_r6/xref
              awakenScrollBars();  
              return false;  
            }  
-    </pre>  
-  
+      </pre>  
     * deltaY 表示從一開始手指按下的位置到現在手指的位置間的距離
     * incrementalDeltaY 表示和上次 event 發生時手指在Y方向上的位置的距離 ( 一系列的動作會觸發多次 event )
       * incrementalDeltaY 的正負值可以判斷往上或是往下滑動
@@ -564,7 +563,8 @@ An inner class of AbsListView。-- [source](http://androidxref.com/7.1.1_r6/xref
     * 若 ListView 中最後一個 view 的bottom 或第一個 view 的 top 進入螢幕中
       * call fillGap() 来載入更多 data
       * fillGap() 是一個 abstract function，真正實作在 ListView.java
-      * <pre> 
+
+      * <pre>   
           void fillGap(boolean down) {  
             final int count = getChildCount();  
             if (down) {  
@@ -578,7 +578,8 @@ An inner class of AbsListView。-- [source](http://androidxref.com/7.1.1_r6/xref
                correctTooLow(getChildCount());  
             }  
           }  
-        </pre>  
+      </pre>  
+
       * fillUp() 又會 call makeAndAddView()
       * makeAndAddView()
          * Try to get view by calling getActiveView()，會回傳 null
