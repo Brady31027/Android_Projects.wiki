@@ -22,5 +22,6 @@
   * ListView v.s. RecyclerView
 
 [ **Audio** ]
+* Application Tracing
 * MediaPlayer
 
