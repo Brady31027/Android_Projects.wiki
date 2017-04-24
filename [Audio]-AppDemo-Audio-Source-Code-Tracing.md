@@ -120,5 +120,181 @@ public class MainActivity extends Activity implements MP3RadioStreamDelegate {
         ```
       * Aforementioned functions are obviously **doing GUI things**, skip them for now
 
-  * What is MP3RadioStreamPlayer?
   * What does MP3RadioStreamPlayer.play() do exactly?
+  * ```java
+    // Attempts to fetch mp3 data from the mUrlString location, decode it and feed it to an AudioTrack instance
+     public void play() throws IOException
+     {
+          mState = State.Retrieving;
+          mDelegateHandler.onRadioPlayerBuffering(MP3RadioStreamPlayer.this);
+          doStop = false;
+          bufIndexCheck = 0;
+          lastInputBufIndex = -1;
+
+          myTimerTask= new CheckProgressTimerTask();
+          myTimer = new Timer();
+          myTimer.scheduleAtFixedRate(myTimerTask, 0, 1000); //(timertask,delay,period)
+	
+          new DecodeOperation().executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR);	
+     }
+    ```
+    * AsyncTask
+    ```java
+    private class DecodeOperation extends AsyncTask<Void, Void, Void> {
+        @Override
+        protected Void doInBackground(Void... values) {	
+              MP3RadioStreamPlayer.this.decodeLoop();
+              return null;
+        }
+        ...
+    }
+    ```
+  * Go deeper to decodeLoop()
+  * ```java
+    private void decodeLoop()
+    {	
+        ByteBuffer[] codecInputBuffers;
+        ByteBuffer[] codecOutputBuffers;
+        
+        // extractor gets information about the stream
+        extractor = new MediaExtractor();
+        try {
+            extractor.setDataSource(this.mUrlString);
+        } catch (Exception e) {
+            mDelegateHandler.onRadioPlayerError(MP3RadioStreamPlayer.this);
+            return;
+        }
+        
+        MediaFormat format = extractor.getTrackFormat(0);
+        String mime = format.getString(MediaFormat.KEY_MIME);
+        
+        // the actual decoder
+        codec = MediaCodec.createDecoderByType(mime);
+        codec.configure(format, null /* surface */, null /* crypto */, 0 /* flags */);
+        codec.start();
+        codecInputBuffers = codec.getInputBuffers();
+        codecOutputBuffers = codec.getOutputBuffers();
+       
+        // get the sample rate to configure AudioTrack
+        int sampleRate = format.getInteger(MediaFormat.KEY_SAMPLE_RATE);
+		
+        Log.i(LOG_TAG,"mime "+mime);
+        Log.i(LOG_TAG,"sampleRate "+sampleRate);
+
+        audioTrack = new AudioTrack(  AudioManager.STREAM_MUSIC, 
+                                      sampleRate, 
+                                      AudioFormat.CHANNEL_OUT_STEREO, 
+                                      AudioFormat.ENCODING_PCM_16BIT, 
+                                      AudioTrack.getMinBufferSize (sampleRate, 
+                                                                   AudioFormat.CHANNEL_OUT_STEREO,
+                                                                   AudioFormat.ENCODING_PCM_16BIT ), 
+                                      AudioTrack.MODE_STREAM );
+        
+        // start playing, we will feed you later
+        audioTrack.play();
+        extractor.selectTrack(0);
+
+        // start decoding
+        final long kTimeOutUs = 10000;
+        MediaCodec.BufferInfo info = new MediaCodec.BufferInfo();
+        boolean sawInputEOS = false;
+        boolean sawOutputEOS = false;
+        int noOutputCounter = 0;
+        int noOutputCounterLimit = 50;
+        while (!sawOutputEOS && noOutputCounter < noOutputCounterLimit && !doStop) {
+            noOutputCounter++;
+            if (!sawInputEOS) {	
+                   inputBufIndex = codec.dequeueInputBuffer(kTimeOutUs);
+                   bufIndexCheck++;
+                   if (inputBufIndex >= 0) {
+                        ByteBuffer dstBuf = codecInputBuffers[inputBufIndex];
+                        int sampleSize = extractor.readSampleData(dstBuf, 0 /* offset */);
+                        long presentationTimeUs = 0;
+                        if (sampleSize < 0) {
+                            Log.d(LOG_TAG, "saw input EOS.");
+                            sawInputEOS = true;
+                            sampleSize = 0;
+                        } else {
+                            presentationTimeUs = extractor.getSampleTime();
+                        }
+                    
+                    	codec.queueInputBuffer(  inputBufIndex,
+                                                 0 /* offset */,
+                                                 sampleSize,
+                                                 presentationTimeUs,
+                                                 sawInputEOS ? MediaCodec.BUFFER_FLAG_END_OF_STREAM : 0);          
+
+                        if (!sawInputEOS) {
+                            extractor.advance();
+                        }
+                  } // if (inputBufIndex >= 0)
+                  else
+                  {
+                      Log.e(LOG_TAG, "inputBufIndex " +inputBufIndex);
+                  }
+            } // if (!sawInputEOS)
+
+            int res = codec.dequeueOutputBuffer(info, kTimeOutUs);
+            if (res >= 0) {
+                if (info.size > 0) {
+                    noOutputCounter = 0;
+                }
+                int outputBufIndex = res;
+                ByteBuffer buf = codecOutputBuffers[outputBufIndex];
+                final byte[] chunk = new byte[info.size];
+                buf.get(chunk);
+                buf.clear();
+                if(chunk.length > 0){        	
+                    audioTrack.write(chunk,0,chunk.length);
+                    if(this.mState != State.Playing)
+                    {
+                         mDelegateHandler.onRadioPlayerPlaybackStarted(MP3RadioStreamPlayer.this);
+                    }
+                    this.mState = State.Playing;
+                }
+                codec.releaseOutputBuffer(outputBufIndex, false /* render */);
+                if ((info.flags & MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0) {
+                    Log.d(LOG_TAG, "saw output EOS.");
+                    sawOutputEOS = true;
+                }
+           } else if (res == MediaCodec.INFO_OUTPUT_BUFFERS_CHANGED) { // if (res >= 0)
+                codecOutputBuffers = codec.getOutputBuffers();
+                Log.d(LOG_TAG, "output buffers have changed.");
+           } else if (res == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
+                MediaFormat oformat = codec.getOutputFormat();
+                Log.d(LOG_TAG, "output format has changed to " + oformat);
+            } else {
+                Log.d(LOG_TAG, "dequeueOutputBuffer returned " + res);
+            }
+        } // while (!sawOutputEOS && noOutputCounter < noOutputCounterLimit && !doStop)
+        
+        Log.d(LOG_TAG, "stopping..."); // done playing
+        relaxResources(true);  
+        this.mState = State.Stopped;
+        doStop = true;
+        
+    	// attempt reconnect
+        if(sawOutputEOS)
+        {
+      	    try {
+               MP3RadioStreamPlayer.this.play();
+               return;
+            } catch (IOException e) {
+               e.printStackTrace();
+            }
+        }  
+        
+        if(noOutputCounter >= noOutputCounterLimit)
+        {
+            mDelegateHandler.onRadioPlayerError(MP3RadioStreamPlayer.this);
+        }
+        else
+        {
+            mDelegateHandler.onRadioPlayerStopped(MP3RadioStreamPlayer.this);
+        }
+    } // private void decodeLoop
+    ```  
+
+
+
+
