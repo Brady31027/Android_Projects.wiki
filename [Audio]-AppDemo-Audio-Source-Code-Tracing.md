@@ -1,5 +1,6 @@
+![architecture](https://source.android.com/devices/audio/images/ape_fwk_audio.png)
 
-reference: [AppDemo](https://github.com/piterwilson/MP3StreamPlayer/blob/master/src/com/piterwilson/mp3streamplayer/MainActivity.java) 
+reference: [github](https://github.com/piterwilson/MP3StreamPlayer/blob/master/src/com/piterwilson/mp3streamplayer/MainActivity.java) 
 
 #### Entry Point
 
