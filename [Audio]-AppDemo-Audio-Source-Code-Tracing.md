@@ -277,7 +277,7 @@ public class MainActivity extends Activity implements MP3RadioStreamDelegate {
     	// attempt reconnect
         if(sawOutputEOS)
         {
-      	    try {
+            try {
                MP3RadioStreamPlayer.this.play();
                return;
             } catch (IOException e) {
@@ -296,6 +296,59 @@ public class MainActivity extends Activity implements MP3RadioStreamDelegate {
     } // private void decodeLoop
     ```  
 
+    * Let's put codec aside and check the common procedure first
+    * ```java
+       public class AndroidAudioDevice
+       {
+           AudioTrack track;
+           short[] buffer = new short[1024];
+	
+           public AndroidAudioDevice( )
+           {
+               int minSize =AudioTrack.getMinBufferSize( 44100, 
+                                      AudioFormat.CHANNEL_CONFIGURATION_MONO, 
+                                      AudioFormat.ENCODING_PCM_16BIT );
 
-
+               track = new AudioTrack( AudioManager.STREAM_MUSIC, 
+                                       44100, 
+                                       AudioFormat.CHANNEL_CONFIGURATION_MONO, 
+                                       AudioFormat.ENCODING_PCM_16BIT, 
+                                       minSize, 
+                                       AudioTrack.MODE_STREAM);
+               track.play();        
+           }	   
+ 
+           public void writeSamples(float[] samples) 
+           {	
+              fillBuffer( samples );
+              track.write( buffer, 0, samples.length );
+           }
+ 
+           private void fillBuffer( float[] samples )
+           {
+             if( buffer.length < samples.length )
+                buffer = new short[samples.length];
+ 
+             for( int i = 0; i < samples.length; i++ )
+                buffer[i] = (short)(samples[i] * Short.MAX_VALUE);;
+           }		
+       }
+      ```
+      * Determine the minimum buffer size for AudioTrack
+        * Frame size = channel * depth_bit * sample_rate
+        * Use AudioTrack.getMinBufferSize() to set the size
+          * sample_rate: 44100
+          * channel: AudioFormat.CHANNEL_CONFIGURATION_MONO
+          * depth_bit: AudioFormat.ENCODING_PCM_16BIT
+        * This buffer size is used by the AudioTrack internally
+          * For a buffer it stores all the samples we’ll write
+          * If the buffer is full, it will flush to the audio hardware
+      * Instantiate an AudioTrack
+        * Decide the stream type: AudioManager.STREAM_MUSIC
+        * Sample_rate: 44100
+        * Channel: AudioFormat.CHANNEL_CONFIGURATION_MONO
+        * Depth_bit: AudioFormat.ENCODING_PCM_16BIT
+        * AudioTrack type: AudioTrack.MODE_STREAM
+      * Call AudioTrack.play() to bind the track
+        * And we are ready to write samples to the buffer
 
