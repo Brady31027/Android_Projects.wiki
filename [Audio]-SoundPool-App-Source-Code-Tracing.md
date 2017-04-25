@@ -1,4 +1,4 @@
-#### Introduction
+### Introduction
 
 * A SoundPool is a collection of samples that can be loaded into memory from 
   * A resource inside the APK
@@ -47,6 +47,42 @@
 * When complete playing, we should release the resource
   * Call SoundPool.release() to release all the native resources
   * Set the SoundPool reference to null
+  
+### Class Data Members and Member Functions
+
+| Field                     |                     |
+|---------------------------|---------------------|
+| protected AudioAttributes | mAttributes         |
+| protected float           | mAuxEffectSendLevel |
+| protected float           | mLeftVolume         |
+| protected float           | mRightVolume        |
+
+	
+| Return Type | Function name | Note |
+|-------------|-------------|--------------------------| 	
+| final void  | autoPause() | Pause all active streams |	
+| final void  | autoResume() | Resume all previously active streams |
+| int | load(Context context, int resId, int priority) | Load the sound from the specified APK resource |
+| int | load(String path, int priority) | Load the sound from the specified path |
+| int | load(AssetFileDescriptor afd, int priority) | Load the sound from an asset file descriptor |
+| int | load(FileDescriptor fd, long offset, long length, int priority) | Load the sound from a FileDescriptor |
+| final void | pause(int streamID) | Pause a playback stream |
+| final int | play(int sID, float lVol, float rVol, int prior, int loop, float rate) | Play a sound from a sound ID |	
+| final void | release() | Release the SoundPool resources |
+| final void | resume(int streamID) | Resume a playback stream |
+| final void | setLoop(int streamID, int loop) | Set loop mode |
+| void | setOnLoadCompleteListener(SoundPool.OnLoadCompleteListener listener) | Set the hook for the Listener |
+| final void | setPriority(int streamID, int priority) | Change stream priority |
+| final void | setRate(int streamID, float rate) | Change playback rate |
+| final void | setVolume(int streamID, float leftVolume, float rightVolume) | Set stream volume |
+| final void | stop(int streamID) | Stop a playback stream |
+| final boolean | unload(int soundID) | Unload a sound from a sound ID |
+	
+.
+
+
+
+	
 
 Reference:   
 https://developer.android.com/reference/android/media/SoundPool.html    
