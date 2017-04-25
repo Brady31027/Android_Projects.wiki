@@ -22,6 +22,6 @@
   * ListView v.s. RecyclerView
 
 [ **Audio** ]
-* Application Tracing
+* [Application Tracing](https://github.com/Brady31027/Android_Projects/wiki/%5BAudio%5D-AppDemo-Audio-Source-Code-Tracing)
 * MediaPlayer
 
