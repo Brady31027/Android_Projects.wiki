@@ -24,6 +24,6 @@
 [ **Audio** ]
 * Overview of Android Audio Playback Solutions
 * [AudioTrack Application Tracing](https://github.com/Brady31027/Android_Projects/wiki/%5BAudio%5D-AudioTrack-App-Source-Code-Tracing)
-* SoundPool Application Tracing
+* [SoundPool Application Tracing](https://github.com/Brady31027/Android_Projects/wiki/%5BAudio%5D-SoundPool-App-Source-Code-Tracing)
 * MediaPlayer
 
