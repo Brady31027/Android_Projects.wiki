@@ -8,5 +8,7 @@
   * Support decoded PCM format audio and .wav files which do not need to be decoded
 * ExoPlayer
   * Player which is recommended by Google who wants to replace MediaPlayer with this class  
+* OpenSL
   
-reference:[CN](http://www.jianshu.com/p/fee65523a632)
+    
+reference: [CN blog](http://www.jianshu.com/p/fee65523a632)
