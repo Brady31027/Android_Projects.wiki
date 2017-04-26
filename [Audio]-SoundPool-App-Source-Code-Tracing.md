@@ -78,9 +78,8 @@
 | final void | stop(int streamID) | Stop a playback stream |
 | final boolean | unload(int soundID) | Unload a sound from a sound ID |
 	
-.
-
-
+### Example
+[github](https://github.com/Brady31027/Android_Projects/blob/master/audioPlayer/app/src/main/java/com/ojsb/myapplication/SoundPoolActivity.java)
 
 	
 
