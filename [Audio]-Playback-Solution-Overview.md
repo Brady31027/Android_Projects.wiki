@@ -10,6 +10,7 @@
 * ExoPlayer
   * Player which is recommended by Google who wants to replace MediaPlayer with this class  
 * OpenSL
+  * Doesn't export to Java layer, need to develop in C++
   
     
 reference: [CN blog](http://www.jianshu.com/p/fee65523a632)
