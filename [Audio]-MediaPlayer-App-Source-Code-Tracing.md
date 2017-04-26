@@ -132,6 +132,9 @@
 | void | start() | Starts or resumes playback |
 | void | stop() | Stops playback after playback has been stopped or paused |
   
+### Coding Guide
+  
+  
 ### Examples
 
 ### References  
