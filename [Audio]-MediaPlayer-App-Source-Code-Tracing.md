@@ -174,7 +174,28 @@
       mediaPlayer.prepare(); // might take long! (for buffering, etc)
       mediaPlayer.start();
     ```
+  
+#### Asynchronous Preparation  
+* Call to prepare() can take a long time to execute because it might involve fetching and decoding media data
+  * Never call it from the UI thread
+* Use the prepareAsync() and wait for the onPrepared() callback
 
+#### Releasing the MediaPlayer
+* If our activity receives a call to onStop(), we must release the MediaPlayer
+  * ```java
+      mediaPlayer.release();
+      mediaPlayer = null;
+    ```
+* When this activity is resumed or restarted, we need to create a new MediaPlayer and prepare it again
+
+#### Using MediaPlayer in a Service
+  
+* If you want your media to play in the background, you must start a Service
+  * Control the MediaPlayer instance from the service
+  * Embed the MediaPlayer in a **MediaBrowserServiceCompat service**
+    * Have it interact with a **MediaBrowserCompat** in another activity
+![Running MediaPlayer in the background](https://developer.android.com/guide/topics/media-apps/images/audio-activity-and-service.png)
+    * [Read more](https://developer.android.com/guide/topics/media-apps/audio-app/building-an-audio-app.html)
 
 ### Examples
 
