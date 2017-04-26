@@ -4,6 +4,7 @@
 * SoundPool
   * Suitable to small audio tracks ( size < 1 MB)
   * Suitable to game sound effects
+  * [Details](https://github.com/Brady31027/Android_Projects/wiki/%5BAudio%5D-SoundPool-App-Source-Code-Tracing)
 * AudioTrack
   * Support decoded PCM format audio and .wav files which do not need to be decoded
 * ExoPlayer
