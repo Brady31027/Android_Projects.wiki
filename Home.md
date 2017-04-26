@@ -22,7 +22,7 @@
   * ListView v.s. RecyclerView
 
 [ **Audio** ]
-* Overview of Android Audio Playback Solutions
+* [Overview of Android Audio Playback Solutions](https://github.com/Brady31027/Android_Projects/wiki/%5BAudio%5D-Playback-Solution-Overview)
 * [AudioTrack Application Tracing](https://github.com/Brady31027/Android_Projects/wiki/%5BAudio%5D-AudioTrack-App-Source-Code-Tracing)
 * [SoundPool Application Tracing](https://github.com/Brady31027/Android_Projects/wiki/%5BAudio%5D-SoundPool-App-Source-Code-Tracing)
 * MediaPlayer
