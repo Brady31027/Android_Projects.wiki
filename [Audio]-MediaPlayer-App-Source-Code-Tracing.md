@@ -133,8 +133,21 @@
 | void | stop() | Stops playback after playback has been stopped or paused |
   
 ### Coding Guide
-  
-  
+
+#### Manifest
+
+* Internet Permission
+  * If you are using MediaPlayer to stream network-based content
+  * ```xml
+     <uses-permission android:name="android.permission.INTERNET" />
+    ```
+* Wake Lock Permission
+  * If your app needs to keep the screen from dimming or the processor from sleeping
+  * If your app needs to use MediaPlayer.setScreenOnWhilePlaying() or MediaPlayer.setWakeMode()
+  * ```xml
+     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    ```
+
 ### Examples
 
 ### References  
