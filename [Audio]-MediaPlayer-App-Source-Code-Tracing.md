@@ -30,11 +30,40 @@
         * OnErrorListener must be registered beforehand via setOnErrorListener()
         * If OnErrorListener is not registered, MediaPlayer object still enters the Error state
       * **Reset()** can be called to restore the object to its Idle state  
-  
-Calling setDataSource(FileDescriptor), or setDataSource(String), or setDataSource(Context, Uri), or setDataSource(FileDescriptor, long, long), or setDataSource(MediaDataSource) transfers a MediaPlayer object in the Idle state to the Initialized state.
-An IllegalStateException is thrown if setDataSource() is called in any other state.
-It is good programming practice to always look out for IllegalArgumentException and IOException that may be thrown from the overloaded setDataSource methods.
-
+      * MediaPlayer object must first enter the Prepared state before playback can be started
+        * Calling **setDataSource()** transfers a MediaPlayer object to the Initialized state  
+      * Two ways to enter the Prepared state
+        * Synchronous
+          * Call **prepare()**, once prepare() returns, we entered the Prepared state
+        * Asynchronous
+          * Call **prepareAsync()** to enter Preparing state once prepareAsync() returns
+          * If all async work completed, callback to **onPrepared()** of the OnPreparedListener
+          * OnPreparedListener is registered by calling **setOnPreparedListener()**
+          * If we got the onPrepared() callback, we entered the Prepared state
+          * In the Prepared state, properties such as volume, screenOnWhilePlaying, looping can be adjusted
+     * To start the playback, **start()** must be called
+       * Transfer to the Started state
+       * **isPlaying()** can be called to test whether the MediaPlayer object is in the Started state
+       * Use OnBufferingUpdateListener.onBufferingUpdate() callback to keep track of the buffering status
+         * Subject to streaming audio/video
+         * OnBufferingUpdateListener must be registered by calling **setOnBufferingUpdateListener()**
+       * Calling start() has not effect on a MediaPlayer object that is already in the Started state
+       * Playback can be paused and stopped, and the current playback position can be adjusted
+         * Paused : via **pause()**, and enters the Paused state asynchronously 
+           * Calling start() to resume playback for a paused MediaPlayer object
+           * Calling pause() has no effect on a MediaPlayer object that is already in the Paused state
+         * Stop : via **stop()**, and enters the Stopped state
+           * Playback cannot be started until **prepare()** or **prepareAsync()**
+           * stop() has no effect on a MediaPlayer object that is already in the Stopped state
+     * Playback position can be adjusted with a call to asynchronous **seekTo(int, int)** 
+       * OnSeekComplete.onSeekComplete() callback to user if the seeking task is finished
+       * OnSeekCompleteListener must be registered via setOnSeekCompleteListener()
+       * Current playback position can be retrieved with a call to **getCurrentPosition()**
+       * Looping mode can be set with **setLooping(boolean)**
+         * If set to true, the MediaPlayer object shall remain in the Started state
+         * If set to false , OnCompletion.onCompletion() callback is invoked
+           * OnCompletionListener must be registered via **setOnCompletionListener()**
+           * Engine will enter the PlaybackCompleted state
 
 ### Class Data Members and Member functions
 
