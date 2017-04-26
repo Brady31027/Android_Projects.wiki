@@ -66,7 +66,72 @@
            * Engine will enter the PlaybackCompleted state
 
 ### Class Data Members and Member functions
-
+  
+| Return Type | Func Name | Note |
+|-------------|-----------|------|
+| void | addTimedTextSource(FileDescriptor fd, String mimeType) | Adds an external timed text source file |
+| void | addTimedTextSource(String path, String mimeType) | Adds an external timed text source file |
+| void | addTimedTextSource(FileDescriptor fd, long offset, long length, String mime) | Adds an external timed text file |
+| void | addTimedTextSource(Context context, Uri uri, String mimeType) | Adds an external timed text source file |
+| void | attachAuxEffect(int effectId) | Attaches an auxiliary effect to the player |
+| static MediaPlayer | create(Context context, Uri uri, SurfaceHolder holder, AudioAttributes audioAttributes, int audioSessionId) | Same factory method as create(Context, Uri, SurfaceHolder) but that lets you specify the audio attributes and session ID to be used by the new MediaPlayer instance |
+| static MediaPlayer | create(Context context, int resid, AudioAttributes audioAttributes, int audioSessionId) | Same factory method as create(Context, int) but that lets you specify the audio attributes and session ID to be used by the new MediaPlayer instance |
+| static MediaPlayer | create(Context context, Uri uri, SurfaceHolder holder) | Convenience method to create a MediaPlayer for a given Uri |
+| static MediaPlayer | create(Context context, int resid) | Convenience method to create a MediaPlayer for a given resource id |
+| static MediaPlayer | create(Context context, Uri uri) | Convenience method to create a MediaPlayer for a given Uri |
+| void | deselectTrack(int index) | Deselect a track |
+| int | getAudioSessionId() | Returns the audio session ID |
+| int | getCurrentPosition() | Gets the current playback position |
+| int | getDuration() | Gets the duration of the file |
+| PlaybackParams | getPlaybackParams() | Gets the playback params, containing the current playback rate |	
+| int | getSelectedTrack(int trackType) | Returns the index of the audio, video, or subtitle track currently selected for playback, The return value is an index into the array returned by getTrackInfo(), and can be used in calls to selectTrack(int) or deselectTrack(int) |
+| SyncParams | getSyncParams() | Gets the A/V sync mode |
+| MediaTimestamp | getTimestamp() | Get current playback position as a MediaTimestamp |
+| TrackInfo[] | getTrackInfo() | Returns an array of track information |
+| int | getVideoHeight() | Returns the height of the video |
+| int | getVideoWidth() | Returns the width of the video |
+| boolean | isLooping() | Checks whether the MediaPlayer is looping or non-looping |
+| boolean | isPlaying() | Checks whether the MediaPlayer is playing |
+| void | pause() | Pauses playback |
+| void | prepare() | Prepares the player for playback, synchronously |
+| void | prepareAsync() | Prepares the player for playback, asynchronously |
+| void | release() | Releases resources associated with this MediaPlayer object |
+| void | reset() | Resets the MediaPlayer to its uninitialized state |
+| void | seekTo(int msec) | Seeks to specified time position |
+| void | selectTrack(int index) | Selects a track |
+| void | setAudioAttributes(AudioAttributes attributes) | Sets the audio attributes for this MediaPlayer |
+| void | setAudioSessionId(int sessionId) | Sets the audio session ID |
+| void | setAudioStreamType(int streamtype) | This method was deprecated in O. use setAudioAttributes(AudioAttributes) |
+| void | setAuxEffectSendLevel(float level) | Sets the send level of the player to the attached auxiliary effect |
+| void | setDataSource(AssetFileDescriptor afd) | Sets the data source (AssetFileDescriptor) to use |
+| void | setDataSource(FileDescriptor fd) | Sets the data source (FileDescriptor) to use |
+| void | setDataSource(FileDescriptor fd, long offset, long length) | Sets the data source (FileDescriptor) to use |
+| void | setDataSource(String path) | Sets the data source (file-path or http/rtsp URL) to use |
+| void | setDataSource(Context context, Uri uri, Map<String, String> headers) | Sets the data source as a content Uri |
+| void | setDataSource(MediaDataSource dataSource) | Sets the data source (MediaDataSource) to use |
+| void | setDataSource(Context context, Uri uri) | Sets the data source as a content Uri |
+| void | setDisplay(SurfaceHolder sh) | Sets the SurfaceHolder to use for displaying the video portion of the media |
+| void | setLooping(boolean looping) | Sets the player to be looping or non-looping |
+| void | setNextMediaPlayer(MediaPlayer next) | Set the MediaPlayer to start when this MediaPlayer finishes playback |
+| void | setOnBufferingUpdateListener() | Register a callback to be invoked when the status of a network stream's buffer has changed |
+| void | setOnCompletionListener() | Register a callback to be invoked when the end of a media source has been reached during playback |
+| void | setOnErrorListener() | Register a callback to be invoked when an error has happened during an asynchronous operation |
+| void | setOnInfoListener() | Register a callback to be invoked when an info/warning is available |
+| void | setOnPreparedListener | Register a callback to be invoked when the media source is ready for playback |
+| void | setOnSeekCompleteListener | Register a callback to be invoked when a seek operation has been completed |	
+| void | setOnTimedMetaDataAvailableListener | Register a callback to be invoked when a selected track has timed metadata available |
+| void | setOnTimedTextListener | Register a callback to be invoked when a timed text is available for display |
+| void | setOnVideoSizeChangedListener | Register a callback to be invoked when the video size is known or updated |
+| void | setPlaybackParams(PlaybackParams params) | Sets playback rate using PlaybackParams |
+| void | setScreenOnWhilePlaying(boolean screenOn) | Control whether we should use the attached SurfaceHolder to keep the screen on while video playback is occurring |
+| void | setSurface(Surface surface) | Sets the Surface to be used as the sink for the video portion of the media |
+| void | setSyncParams(SyncParams params) | Sets A/V sync mode |
+| void | setVideoScalingMode(int mode) |Sets video scaling mode.  |
+| void | setVolume(float leftVolume, float rightVolume) | Sets the volume on this player |
+| void | setWakeMode(Context context, int mode) | Set the low-level power management behavior for this MediaPlayer |
+| void | start() | Starts or resumes playback |
+| void | stop() | Stops playback after playback has been stopped or paused |
+  
 ### Examples
 
 ### References  
