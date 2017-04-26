@@ -148,6 +148,34 @@
      <uses-permission android:name="android.permission.WAKE_LOCK" />
     ```
 
+#### Using MediaPlayer
+
+* Media source
+  * Local resources
+  * ```java
+      MediaPlayer mediaPlayer = MediaPlayer.create(context, R.raw.sound_file_1);
+      mediaPlayer.start(); // no need to call setDataSource() and prepare(); create() does that for you
+    ```
+  * Internal URIs, such as one you might obtain from a Content Resolver
+  * ```java
+      Uri myUri = ....; // initialize Uri here
+      MediaPlayer mediaPlayer = new MediaPlayer();
+      mediaPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
+      mediaPlayer.setDataSource(getApplicationContext(), myUri);
+      mediaPlayer.prepare(); // sync op, blocking until prepare done
+      mediaPlayer.start();
+    ```
+  * External URLs (streaming)
+  * ```java
+      String url = "http://........"; // your URL here
+      MediaPlayer mediaPlayer = new MediaPlayer();
+      mediaPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
+      mediaPlayer.setDataSource(url);
+      mediaPlayer.prepare(); // might take long! (for buffering, etc)
+      mediaPlayer.start();
+    ```
+
+
 ### Examples
 
 ### References  
