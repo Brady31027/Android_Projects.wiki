@@ -198,7 +198,8 @@
     * [Read more](https://developer.android.com/guide/topics/media-apps/audio-app/building-an-audio-app.html)
 
 ### Examples
-
+* [github](https://github.com/Brady31027/Android_Projects/blob/master/audioPlayer/app/src/main/java/com/ojsb/myapplication/MediaPlayerActivity.java)  
+  
 ### References  
 [1]. https://developer.android.com/reference/android/media/MediaPlayer.html  
 [2]. https://developer.android.com/guide/topics/media/mediaplayer.html  
