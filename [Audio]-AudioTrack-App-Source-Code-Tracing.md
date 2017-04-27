@@ -202,4 +202,9 @@
 
 
 #### Example 2: [github](https://github.com/piterwilson/MP3StreamPlayer/blob/master/src/com/piterwilson/mp3streamplayer/MainActivity.java) 
-
+   
+   
+#### Reference
+[1] https://developer.android.com/reference/android/media/AudioTrack.html    
+[2] http://mindtherobot.com/blog/580/android-audio-play-a-wav-file-on-an-audiotrack/    
+[3] http://mindtherobot.com/blog/624/android-audio-play-an-mp3-file-on-an-audiotrack/  
