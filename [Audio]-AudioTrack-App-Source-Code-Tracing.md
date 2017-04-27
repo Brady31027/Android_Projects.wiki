@@ -44,121 +44,58 @@
 | Return Type | Function Name | Note |
 |-------------|---------------|------|
 | void | addOnRoutingChangedListener() | to receive notifications of routing changes on this AudioTrack |
+| void | removeOnRoutingChangedListener() | Removes an AudioRouting.OnRoutingChangedListener which has been previously added to receive rerouting notifications |
 | int | attachAuxEffect(int effectId) | Attaches an auxiliary effect to the audio track |
-| void | flush() | Flushes the audio data currently queued for playback |
+| int | setAuxEffectSendLevel(float level) | Sets the send level of the audio track to the attached auxiliary effect attachAuxEffect(int) |
 | int | getAudioFormat() | Returns the configured audio data encoding |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-
-
-int	getAudioSessionId()
-Returns the audio session ID.
-int	getBufferCapacityInFrames()
-Returns the maximum size of the AudioTrack buffer in frames.
-int	getBufferSizeInFrames()
-Returns the effective size of the AudioTrack buffer that the application writes to.
-int	getChannelConfiguration()
-Returns the configured channel position mask.
-int	getChannelCount()
-Returns the configured number of channels.
-AudioFormat	getFormat()
-Returns the configured AudioTrack format.
-static float	getMaxVolume()
-Returns the maximum gain value, which is greater than or equal to 1.0.
-static int	getMinBufferSize(int sampleRateInHz, int channelConfig, int audioFormat)
-Returns the estimated minimum buffer size required for an AudioTrack object to be created in the MODE_STREAM mode.
-static float	getMinVolume()
-Returns the minimum gain value, which is the constant 0.0.
-static int	getNativeOutputSampleRate(int streamType)
-Returns the output sample rate in Hz for the specified stream type.
-int	getNotificationMarkerPosition()
-Returns marker position expressed in frames.
-int	getPlayState()
-Returns the playback state of the AudioTrack instance.
-int	getPlaybackHeadPosition()
-Returns the playback head position expressed in frames.
-PlaybackParams	getPlaybackParams()
-Returns the current playback parameters.
-int	getPlaybackRate()
-Returns the current playback sample rate rate in Hz.
-int	getPositionNotificationPeriod()
-Returns the notification update period expressed in frames.
-AudioDeviceInfo	getPreferredDevice()
-Returns the selected output specified by setPreferredDevice(AudioDeviceInfo).
-AudioDeviceInfo	getRoutedDevice()
-Returns an AudioDeviceInfo identifying the current routing of this AudioTrack.
-int	getSampleRate()
-Returns the configured audio source sample rate in Hz.
-int	getState()
-Returns the state of the AudioTrack instance.
-int	getStreamType()
-Returns the volume stream type of this AudioTrack.
-boolean	getTimestamp(AudioTimestamp timestamp)
-Poll for a timestamp on demand.
-int	getUnderrunCount()
-Returns the number of underrun occurrences in the application-level write buffer since the AudioTrack was created.
-void	pause()
-Pauses the playback of the audio data.
-void	play()
-Starts playing an AudioTrack.
-void	release()
-Releases the native AudioTrack resources.
-int	reloadStaticData()
-Sets the playback head position within the static buffer to zero, that is it rewinds to start of static buffer.
-void	removeOnRoutingChangedListener(AudioTrack.OnRoutingChangedListener listener)
-This method was deprecated in API level 24. users should switch to the general purpose AudioRouting.OnRoutingChangedListener class instead.
-void	removeOnRoutingChangedListener(AudioRouting.OnRoutingChangedListener listener)
-Removes an AudioRouting.OnRoutingChangedListener which has been previously added to receive rerouting notifications.
-int	setAuxEffectSendLevel(float level)
-Sets the send level of the audio track to the attached auxiliary effect attachAuxEffect(int).
-int	setBufferSizeInFrames(int bufferSizeInFrames)
-Limits the effective size of the AudioTrack buffer that the application writes to.
-int	setLoopPoints(int startInFrames, int endInFrames, int loopCount)
-Sets the loop points and the loop count.
-int	setNotificationMarkerPosition(int markerInFrames)
-Sets the position of the notification marker.
-int	setPlaybackHeadPosition(int positionInFrames)
-Sets the playback head position within the static buffer.
-void	setPlaybackParams(PlaybackParams params)
-Sets the playback parameters.
-void	setPlaybackPositionUpdateListener(AudioTrack.OnPlaybackPositionUpdateListener listener, Handler handler)
-Sets the listener the AudioTrack notifies when a previously set marker is reached or for each periodic playback head position update.
-void	setPlaybackPositionUpdateListener(AudioTrack.OnPlaybackPositionUpdateListener listener)
-Sets the listener the AudioTrack notifies when a previously set marker is reached or for each periodic playback head position update.
-int	setPlaybackRate(int sampleRateInHz)
-Sets the playback sample rate for this track.
-int	setPositionNotificationPeriod(int periodInFrames)
-Sets the period for the periodic notification event.
-boolean	setPreferredDevice(AudioDeviceInfo deviceInfo)
-Specifies an audio device (via an AudioDeviceInfo object) to route the output from this AudioTrack.
-int	setStereoVolume(float leftGain, float rightGain)
-This method was deprecated in API level 21. Applications should use setVolume(float) instead, as it more gracefully scales down to mono, and up to multi-channel content beyond stereo.
-int	setVolume(float gain)
-Sets the specified output gain value on all channels of this track.
-void	stop()
-Stops playing the audio data.
-int	write(float[] audioData, int offsetInFloats, int sizeInFloats, int writeMode)
-Writes the audio data to the audio sink for playback (streaming mode), or copies audio data for later playback (static buffer mode).
-int	write(short[] audioData, int offsetInShorts, int sizeInShorts)
-Writes the audio data to the audio sink for playback (streaming mode), or copies audio data for later playback (static buffer mode).
-int	write(byte[] audioData, int offsetInBytes, int sizeInBytes)
-Writes the audio data to the audio sink for playback (streaming mode), or copies audio data for later playback (static buffer mode).
-int	write(ByteBuffer audioData, int sizeInBytes, int writeMode)
-Writes the audio data to the audio sink for playback (streaming mode), or copies audio data for later playback (static buffer mode).
-int	write(ByteBuffer audioData, int sizeInBytes, int writeMode, long timestamp)
-Writes the audio data to the audio sink for playback in streaming mode on a HW_AV_SYNC track.
-int	write(short[] audioData, int offsetInShorts, int sizeInShorts, int writeMode)
-Writes the audio data to the audio sink for playback (streaming mode), or copies audio data for later playback (static buffer mode).
-int	write(byte[] audioData, int offsetInBytes, int sizeInBytes, int writeMode)
-Writes the audio data to the audio sink for playback (streaming mode), or copies audio data for later playback (static buffer mode).
-
+| int | getAudioSessionId() | Returns the audio session ID |
+| int | getChannelConfiguration() | Returns the configured channel position mask |
+| int | getChannelCount() | Returns the configured number of channels |
+| AudioFormat | getFormat() | Returns the configured AudioTrack format |
+| static float | getMaxVolume() | Returns the maximum gain value, which is greater than or equal to 1.0 |
+| static float | getMinVolume() | Returns the minimum gain value, which is the constant 0.0 |
+| int | setVolume(float gain) | Sets the specified output gain value on all channels of this track |
+| int | getBufferCapacityInFrames() | Returns the maximum size of the AudioTrack buffer in frames |
+| int | getBufferSizeInFrames() | Returns the effective size of the AudioTrack buffer that the application writes to |
+| static int | getMinBufferSize(int sampleRateInHz, int channelConfig, int audioFormat) | Returns the estimated minimum buffer size required for an AudioTrack object to be created in the MODE_STREAM mode |
+| int | setBufferSizeInFrames(int bufferSizeInFrames) | Limits the effective size of the AudioTrack buffer that the application writes to |
+| static int | getNativeOutputSampleRate(int streamType) | Returns the output sample rate in Hz for the specified stream type |
+| int | setPlaybackRate(int sampleRateInHz) | Sets the playback sample rate for this track |
+| int | getPlaybackRate() | Returns the current playback sample rate rate in Hz |
+| int | getSampleRate() | Returns the configured audio source sample rate in Hz |
+| int | getNotificationMarkerPosition() | Returns marker position expressed in frames |
+| int | getPlayState() | Returns the playback state of the AudioTrack instance |
+| int | getPlaybackHeadPosition() | Returns the playback head position expressed in frames |
+| PlaybackParams | getPlaybackParams() | Returns the current playback parameters |
+| int | getPositionNotificationPeriod() | Returns the notification update period expressed in frames |
+| AudioDeviceInfo | getPreferredDevice() | Returns the selected output specified by setPreferredDevice(AudioDeviceInfo) |
+| AudioDeviceInfo | getRoutedDevice() | Returns an AudioDeviceInfo identifying the current routing of this AudioTrack |
+| int | getState() | Returns the state of the AudioTrack instance |
+| int | getStreamType() | Returns the volume stream type of this AudioTrack |
+| boolean | getTimestamp(AudioTimestamp timestamp) | Poll for a timestamp on demand |
+| int | getUnderrunCount() | Returns the number of underrun occurrences in the application-level write buffer since the AudioTrack was created |
+| void | flush() | Flushes the audio data currently queued for playback |
+| void | pause() | Pauses the playback of the audio data |
+| void | play() | Starts playing an AudioTrack |
+| void | release() | Releases the native AudioTrack resources |
+| int | reloadStaticData() | Sets the playback head position within the static buffer to zero, that is it rewinds to start of static buffer |
+| int | setLoopPoints(int startInFrames, int endInFrames, int loopCount) | Sets the loop points and the loop count |
+| int | setNotificationMarkerPosition(int markerInFrames) | Sets the position of the notification marker |
+| int | setPlaybackHeadPosition(int positionInFrames) | Sets the playback head position within the static buffer |
+| void | setPlaybackParams(PlaybackParams params) | Sets the playback parameters |
+| void | setPlaybackPositionUpdateListener() | Sets the listener the AudioTrack notifies when a previously set marker is reached or for each periodic playback head position update |
+| int | setPositionNotificationPeriod(int periodInFrames) | Sets the period for the periodic notification event |
+| boolean | setPreferredDevice(AudioDeviceInfo deviceInfo) | Specifies an audio device (via an AudioDeviceInfo object) to route the output from this AudioTrack |
+| void | stop() | Stops playing the audio data |
+| int | write(float[] audioData, int offsetInFloats, int sizeInFloats, int writeMode) | Writes the audio data to the audio sink for playback (streaming mode), or copies audio data for later playback (static buffer mode) |
+| int | write(short[] audioData, int offsetInShorts, int sizeInShorts) | Writes the audio data to the audio sink for playback (streaming mode), or copies audio data for later playback (static buffer mode) |
+| int | write(byte[] audioData, int offsetInBytes, int sizeInBytes) | Writes the audio data to the audio sink for playback (streaming mode), or copies audio data for later playback (static buffer mode) |
+| int | write(ByteBuffer audioData, int sizeInBytes, int writeMode) | Writes the audio data to the audio sink for playback (streaming mode), or copies audio data for later playback (static buffer mode) |
+| int | write(ByteBuffer audioData, int sizeInBytes, int writeMode, long timestamp) | Writes the audio data to the audio sink for playback in streaming mode on a HW_AV_SYNC track |
+| int | write(short[] audioData, int offsetInShorts, int sizeInShorts, int writeMode) | Writes the audio data to the audio sink for playback (streaming mode), or copies audio data for later playback (static buffer mode) |
+| int | write(byte[] audioData, int offsetInBytes, int sizeInBytes, int writeMode) | Writes the audio data to the audio sink for playback (streaming mode), or copies audio data for later playback (static buffer mode) |
+  
+  
 ### Example: [blog](http://www.badlogicgames.com/wordpress/?p=228)
 * Sample code
     * ```java
