@@ -43,10 +43,10 @@
 ### Public Methods
 | Return Type | Function Name | Note |
 |-------------|---------------|------|
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
+| void | addOnRoutingChangedListener() | to receive notifications of routing changes on this AudioTrack |
+| int | attachAuxEffect(int effectId) | Attaches an auxiliary effect to the audio track |
+| void | flush() | Flushes the audio data currently queued for playback |
+| int | getAudioFormat() | Returns the configured audio data encoding |
 |  |  |  |
 |  |  |  |
 |  |  |  |
@@ -57,18 +57,7 @@
 |  |  |  |
 |  |  |  |
 
-void	addOnRoutingChangedListener(AudioTrack.OnRoutingChangedListener listener, Handler handler)
-This method was deprecated in API level 24. users should switch to the general purpose AudioRouting.OnRoutingChangedListener class instead.
-void	addOnRoutingChangedListener(AudioRouting.OnRoutingChangedListener listener, Handler handler)
-Adds an AudioRouting.OnRoutingChangedListener to receive notifications of routing changes on this AudioTrack.
-int	attachAuxEffect(int effectId)
-Attaches an auxiliary effect to the audio track.
-static void	deprecateStreamTypeForPlayback(int streamType, String className, String opName)
-Use to generate warning or exception in legacy code paths that allowed passing stream types to qualify audio playback.
-void	flush()
-Flushes the audio data currently queued for playback.
-int	getAudioFormat()
-Returns the configured audio data encoding.
+
 int	getAudioSessionId()
 Returns the audio session ID.
 int	getBufferCapacityInFrames()
