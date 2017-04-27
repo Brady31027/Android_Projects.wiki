@@ -3,6 +3,10 @@
   * Refer to the following case
 * Use Stream mode, please refer to [StackOverflow](http://stackoverflow.com/questions/7372813/android-audiotrack-playing-wav-file-getting-only-white-noise)
 
+
+***
+
+
 #### Introduction
   
 * Goal
