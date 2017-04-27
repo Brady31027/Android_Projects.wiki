@@ -1,3 +1,8 @@
+### Note
+* Use Static mode, we may need to load the WAV file and convert it to the PCM file
+  * Refer to the following case
+* Use Stream mode, please refer to [StackOverflow](http://stackoverflow.com/questions/7372813/android-audiotrack-playing-wav-file-getting-only-white-noise)
+
 #### Introduction
   
 * Goal
