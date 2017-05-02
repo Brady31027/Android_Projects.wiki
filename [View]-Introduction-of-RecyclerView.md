@@ -174,9 +174,9 @@
 | void swapAdapter(Adapter adapter, boolean removeAndRecycleExistingViews) | Swaps the current adapter with the provided one |
   
 ### References  
-[1] https://developer.android.com/reference/android/support/v7/widget/RecyclerView.html  
-[2] https://developer.android.com/guide/topics/ui/layout/recyclerview.html 
-[3] https://developer.android.com/samples/RecyclerView/src/com.example.android.recyclerview/MainActivity.html  
+[1] https://developer.android.com/reference/android/support/v7/widget/RecyclerView.html    
+[2] https://developer.android.com/guide/topics/ui/layout/recyclerview.html   
+[3] https://developer.android.com/samples/RecyclerView/src/com.example.android.recyclerview/MainActivity.html   
 [4] https://developer.android.com/samples/RecyclerView/src/com.example.android.recyclerview/CustomAdapter.html  
 [5] https://developer.android.com/samples/RecyclerView/src/com.example.android.recyclerview/RecyclerViewFragment.html  
 [6] https://www.youtube.com/watch?v=LqBlYJTfLP4  
