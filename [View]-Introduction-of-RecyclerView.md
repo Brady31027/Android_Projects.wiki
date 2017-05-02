@@ -67,7 +67,29 @@
     ```
     * The RecyclerView calls the adapter to create any necessary view holders
       * Each view holder displays one item's data
-
+  * The adapter class's definition specifies which class it uses as its view holder
+  * ```java
+     public class CustomAdapter extends RecyclerView.Adapter<CustomViewHolder>
+    ```
+  * Construct view holder in the adapter's onCreateViewHolder() method
+    * Typically set the view by inflating an XML layout file
+    * ```java
+        // Inflate the view for this view holder
+        View thisItemsView = myInflater.inflate(R.layout.list_item_layout, parent, false);
+        // Call the view holder's constructor, and pass the view to it;
+        // return that new view holder
+        return new CustomViewHolder(thisItemsView);
+      ```
+  * Binds the view holder to its data by calling the adapter's onBindViewHolder() method
+    * Passing the view holder's position in the RecyclerView to fetch the appropriate data
+    * ```java
+        @Override
+        public void onBindViewHolder(CustomViewHolder holder, int position) {
+            // Find out the data, based on this view holder's position
+            String thisItemsName = myNameList.get(position);
+            holder.nameTextView.setText(thisItemsName);
+        }
+      ```
 ### Public APIs
 
 |  Function Signature | Note |
