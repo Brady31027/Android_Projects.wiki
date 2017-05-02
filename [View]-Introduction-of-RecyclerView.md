@@ -46,7 +46,27 @@
     * Use the view holder's position to determine what the contents should be
 
 ### RecyclerView Workflow
-
+* Project
+  * Use a RecyclerView to manage a simple list of text items, such as a list of names.
+* Procedure
+  * Set up the RecyclerView in activity's onCreate() method
+  * Bind the layout
+  * ```java
+     myRecyclerView = (RecyclerView) findViewById(R.id.myrecyclerview);
+    ```
+    * The layout also specifies which layout manager the RecyclerView uses
+    * You can dynamically set or change the RecyclerView layout by calling RecyclerView.setLayoutManager() at run time
+  * Create an adapter
+  * ```java
+     myAdapter = new CustomAdapter(myDataSet);
+    ```
+    * For performance reasons, separate the logic that updates your list's data from the logic that manages the layouts and assigns the data to them
+  * Attach the adapter to the RecyclerView
+  * ```java
+     myRecyclerView.setAdapter(myAdapter);
+    ```
+    * The RecyclerView calls the adapter to create any necessary view holders
+      * Each view holder displays one item's data
 
 ### Public APIs
 
