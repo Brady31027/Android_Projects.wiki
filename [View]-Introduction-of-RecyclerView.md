@@ -28,6 +28,25 @@
   * Adapter position
     * Position of an item in the adapter
     * This is the position from the Adapter's perspective
+  
+### Dynamic View Structure
+* The overall container for your dynamic user interface is a RecyclerView object
+  * Add this object to your activity's or fragment's layout
+* RecyclerView fills itself with smaller views representing the individual items
+  * RecyclerView uses the layout manager you provide to arrange the items
+    * LinearLayoutManager, GridLayoutManager or implement your own
+* Individual items are represented by view holder objects
+  * Instances of the class you define by extending RecyclerView.ViewHolder
+  * Each view holder is in charge of displaying a single item, and has its own view
+* RecyclerView creates only as many view holders as are needed to display the on-screen portion
+  * Might plus a few extra
+* View holder objects are managed by an adapter
+  * Created by extending the RecyclerView.Adapter abstract class
+  * Adapter binds the view holders to their data -- onBindViewHolder()
+    * Use the view holder's position to determine what the contents should be
+
+### RecyclerView Workflow
+
 
 ### Public APIs
 
