@@ -37,4 +37,4 @@
 ***
 [**Things**]
 * [Setup](https://github.com/Brady31027/Android_Projects/wiki/%5BThings%5D-Setup)
-* [Application Programming]()
+* [Application Programming](https://github.com/Brady31027/Android_Projects/wiki/%5BThings%5D-Application-Programming)
