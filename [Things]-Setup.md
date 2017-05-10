@@ -1,3 +1,12 @@
+* Connect to Ethernet
+  * Notice to connect host and device under the same domain
+  * <pre>
+      adb connect 192.168.2.132
+      adb devices
+      // result should look like: 
+      // 192.168.2.132:5555	device
+    </pre>
+
 * Connect to Wifi
 <pre>
 $ adb shell am startservice \
