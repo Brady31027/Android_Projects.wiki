@@ -41,3 +41,6 @@ $ adb shell am startservice \
     -n com.google.wifisetup/.WifiSetupService \
     -a WifiSetupService.Reset
 </pre>
+
+* Reference
+  * https://android.jlelse.eu/getting-started-with-android-things-b73be3295b42 
