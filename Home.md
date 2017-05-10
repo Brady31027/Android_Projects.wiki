@@ -34,3 +34,7 @@
 [ **Sensors** ]
 * [Overview of Android Sensors]()
 
+***
+[**Things**]
+* [Setup]()
+* [Application Programming]
