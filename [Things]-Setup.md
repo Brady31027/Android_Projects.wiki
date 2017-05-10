@@ -12,8 +12,8 @@
 $ adb shell am startservice \
     -n com.google.wifisetup/.WifiSetupService \
     -a WifiSetupService.Connect \
-    -e ssid <Network_SSID> \
-    -e passphrase <Network_Passcode>
+    -e ssid { Network_SSID } \
+    -e passphrase { Network_Passcode }
 </pre>
 
 * Verify WiFi connection status
