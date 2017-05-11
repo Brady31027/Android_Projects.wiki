@@ -12,5 +12,5 @@
     git submodule update --init
   </pre>
 * Use Android Studio to open the cloned project and run it
-  * Snapshot ![helloWorld](https://github.com/Brady31027/Android_Projects/blob/master/cobalt/snapshot/helloWorld.png)
-
+  * Snapshot   
+    <img src="https://github.com/Brady31027/Android_Projects/blob/master/cobalt/snapshot/helloWorld.png" width="240">
