@@ -48,3 +48,7 @@
 #### Navigation
 
 Navigation is disabled in debugInBrowser mode. But if you press the 'ctrl' key of your keyboard while doing a cobalt.navigate command, we try to open or close the page in your browser. 
+  
+#### Limitations
+* Toasts will just be logged instead
+* pullToRefresh and infiniteScroll will have to be triggered by hand with cobalt.userEvents.pullToRefresh('foo','bar')
