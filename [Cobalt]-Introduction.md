@@ -63,6 +63,22 @@ Each plugin must be defined in the plugins array of cobalt.conf. Each plugin is 
 If a plugin is not linked to the project, Cobalt plugin manager is built in a way that it doesn't block the project compilation.
 
 #### Web UI
-NO SUCH THINGS! Cobalt is not a UI framework. Cobalt is a tool to display web pages, navigate between them and organize the exchanges between the native side and the web content. -- try ionics or EmberJs.
+NO SUCH THINGS! Cobalt is not a UI framework. Cobalt is a tool to display web pages, navigate between them and organize the exchanges between the native side and the web content. -- Try ionics or EmberJs.
 
+#### Flexible Development
+* Full Web
+  * You can create a Cobalt app with 100% of web code and writing 0 lines of native code!
+* Only a few Web
+  * You can create a native app and use Cobalt for a single page, or two.
+* Web hidden in background
+  * You can use Cobalt as a background helper for some web tasks, like some WebRTC stuff
+  * The Cobalt WebView doesn't need to be shown on screen to work.
+* Mixed views
+  * You can create hybrid views with, for example, a native video player and a list of tracks in a Cobalt WebView.
+  * You can also have multiple webviews on screen. Have them in a horizontal swiping system and so on.
+* No PHP
+  * Display content as HTML from your data
+  * Dynamic data can be generated and bound by using HandlebarsJS, EmberJS or AngularJS
+* Storage
+  * Cobalt provide an enhanced localStorage and a WebServices plugin to store your data offline, filter them, and so forth.
 
