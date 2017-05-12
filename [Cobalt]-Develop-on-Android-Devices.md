@@ -70,6 +70,23 @@
   ```
 * Modify AndroidManifest.xml
   * android:name attribute
+  * ```xml
+         <application
+           android:allowBackup="true"
+           android:icon="@mipmap/ic_launcher"
+           android:label="@string/app_name"
+           android:roundIcon="@mipmap/ic_launcher_round"
+           android:supportsRtl="true"
+           android:theme="@style/AppTheme">
+           <activity android:name=".activities.MainCobaltActivity" <!-- Our Cobalt Activity -->
+                     android:label="@string/app_name">
+              <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+              </intent-filter>
+           </activity>
+        </application>
+    ```
 
 
 ### Inspection and Debugging
