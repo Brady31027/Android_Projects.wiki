@@ -57,12 +57,14 @@
     }
   ```
 * Redirect launching pages/activity
-  * For default activity, set Cobalt resource path instead of setContentView()
+  * For default activity
+    * Change it to an application instead of an activity
+    * Set Cobalt resource path instead of setContentView()
   ```java
-    public class MainActivity extends Activity {
+    public class MainApplication extends Application { // it's a application!
         @Override
-        protected void onCreate(Bundle savedInstanceState) {
-            super.onCreate(savedInstanceState);
+        public void onCreate() { // change to public, and it doesn't need params
+            super.onCreate(); // application onCreate() doesn't need params such Bundle
             //setContentView(R.layout.activity_main);
             Cobalt.getInstance(this).setResourcePath("www/common/");
         }
@@ -72,12 +74,11 @@
   * android:name attribute
   * ```xml
          <application
+           android:name=".MainApplication" <!-- Don't forget this ! -->
            android:allowBackup="true"
            android:icon="@mipmap/ic_launcher"
-           android:label="@string/app_name"
-           android:roundIcon="@mipmap/ic_launcher_round"
-           android:supportsRtl="true"
-           android:theme="@style/AppTheme">
+           android:label="@string/app_name" <!-- Remove roundIcon and supportsRtl -->
+           android:theme="@style/AppTheme"> <!-- Remember to check style.xml, probably needs to use compact theme -->
            <activity android:name=".activities.MainCobaltActivity" <!-- Our Cobalt Activity -->
                      android:label="@string/app_name">
               <intent-filter>
@@ -87,7 +88,13 @@
            </activity>
         </application>
     ```
-
+* Check style.xml
+* ```xml
+   <resources>
+      <style name="AppBaseTheme" parent="Theme.AppCompat.Light"></style>
+      <style name="AppTheme" parent="Theme.Cobalt.Light"></style>
+   </resources>
+  ```
 
 ### Inspection and Debugging
 
