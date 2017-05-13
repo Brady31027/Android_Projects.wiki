@@ -45,4 +45,4 @@
   * [Introduction](https://github.com/Brady31027/Android_Projects/wiki/%5BCobalt%5D-Introduction)
   * [First Application](https://github.com/Brady31027/Android_Projects/wiki/%5BCobalt%5D-First-Application)  
     * [Develop on Browser](https://github.com/Brady31027/Android_Projects/wiki/%5BCobalt%5D-Develop-on-Browser)
-    * Develop on Android Devices
+    * [Develop on Android Devices](https://github.com/Brady31027/Android_Projects/wiki/%5BCobalt%5D-Develop-on-Android-Devices)
