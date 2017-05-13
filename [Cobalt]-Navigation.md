@@ -38,10 +38,46 @@
     //push next.html and send it a data object
     cobalt.navigate.push({ page : "next.html", data :{ hip : "hop" }})
     ```
-* cobalt.navigate.pop
-  * to pop the current page
-* cobalt.navigate.popTo
-  * to pop to a specified previous page
+* cobalt.navigate.**pop**  
+  ![figure](https://github.com/cobaltians/cobalt/wiki/pictures/pop.png)
+  * To pop the current page
+  * Current view will be closed and Cobalt comes back to the latest page in the current navigation
+  * On Android, the current activity will be closed
+  * Signature
+  * <pre>
+      cobalt.navigate.pop(Param)
+    </pre>
+    * Param:
+      * data (optional)
+        * Data to send back to the previous page
+        * The previous page will receive this data in the onPageShown event
+  * Example
+  * ```javascript
+    //pop the current page
+    cobalt.navigate.pop();
+    ```
+* cobalt.navigate.**popTo**
+  * To pop to a specified previous page
+  * Basically the same as pop()
+  * Take the same params as push()
+  * Signature
+  * <pre>
+      cobalt.navigate.popTo(Params)
+    </pre>
+    * Params:
+      * page (**mandatory**)
+        * The html page you want to load  
+      * controller (optional)
+        * The controller you want to use
+        * This view should be defined in the cobalt.conf file
+      * data (optional)
+        * Data to send back to the previous page
+        * The previous page will receive this data in the onPageShown event
+  * Example  
+  * ```javascript
+    //pop to the previous index page
+    cobalt.navigate.popTo({ page : "index.html", controller:"myController" });
+    ```
 * cobalt.navigate.modal and cobalt.navigate.dismiss
   * for an alternative navigation
 * cobalt.navigate.replace
