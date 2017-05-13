@@ -78,10 +78,82 @@
     //pop to the previous index page
     cobalt.navigate.popTo({ page : "index.html", controller:"myController" });
     ```
-* cobalt.navigate.modal and cobalt.navigate.dismiss
-  * for an alternative navigation
-* cobalt.navigate.replace
-  * to replace the current page with another
+* cobalt.navigate.**modal**
+  * For an alternative navigation
+    * Choose a page and a controller, and push some other pages in it
+    * New page appears from the bottom of the app to the top
+  * Signature
+  * <pre>
+      cobalt.navigate.modal(Params)
+    </pre>
+    * Params 
+      * page (mandatory)
+        * The html page you want to load from the root web folder
+      * controller (optional) 
+        * The name of the view you want to load
+        * This view should be defined in the cobalt.conf file
+      * data (optional) 
+        * Data to send to the next page
+        * The next page will receive this data in the onPageShown event
+  * Example
+  * ```javascript
+      //open next.html in MyCustomControllerName controller
+      cobalt.navigate.modal({ page : "next.html", controller:"myController" });
+    ```
+* cobalt.navigate.**dismiss**
+  * For a page that has been opened with a cobalt.navigate.modal(options)
+  * User will be driven back to the page that opened the modal at first time
+  * Signature
+  * <pre>
+      cobalt.navigate.modal(Params)
+    </pre>
+    * Params
+      * data (optional)
+        * Data to send back to the previous page
+        * The previous page will receive this data in the onPageShown event
+  * Example
+  * ```javascript
+      //dismiss the current modal and navigation stack.
+      cobalt.navigate.dismiss();
+    ```  
+* cobalt.navigate.**replace**  
+  ![figure](https://github.com/cobaltians/cobalt/wiki/pictures/replace.png)  
+  * To replace the current page with the page you want without changing the app history  
+  * The whole Activity or controller is replaced
+  * The current page won't be in the navigation stack
+  * Signature
+  * <pre>
+      cobalt.navigate.replace(Params)
+    </pre>
+    * Params
+      * page (mandatory)
+        * The html page you want to load from the root web folder
+      * controller (optional)
+        * The name of the view you want to load
+        * This view should be defined in the cobalt.conf file
+      * data (optional)
+        * Data to send to the next page
+        * The next page will receive this data in the onPageShown event
+      * animated (optional)
+        * Define if the page transition should be animated or not
+        * Default to true
+      * clearHistory (optional)
+        * Boolean to clear the whole navigation history while replacing the current view
+        * This sets the next page as the root page of your app
+        * Suitable to implement a signIn or signOut function
+        * Default is false  
+        ![figure](https://github.com/cobaltians/cobalt/wiki/pictures/replaceClearHistory.png)
+  * Example
+  * ```javascript
+      //replace the current page with next.html and a default controller
+      cobalt.navigate.replace({ page : "next.html" });
+
+      //replace the current page with next.html and a MyCustomControllerName controller with no animation.
+      cobalt.navigate.replace({ page : "next.html", controller:"myController", animated:false });
+
+      //load home.html and sets it as the new root page of your app
+      cobalt.navigate.replace({ page : "home.html", clearHistory : true });
+    ```
 
 #### Cobalt Config
 All the above navigation operations rely on the declaration in the cobalt.conf file  
