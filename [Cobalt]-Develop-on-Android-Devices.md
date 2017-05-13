@@ -64,7 +64,7 @@
     public class MainApplication extends Application { // it's a application!
         @Override
         public void onCreate() { // change to public, and it doesn't need params
-            super.onCreate(); // application onCreate() doesn't need params such Bundle
+            super.onCreate(); // application onCreate() doesn't need params
             //setContentView(R.layout.activity_main);
             Cobalt.getInstance(this).setResourcePath("www/common/");
         }
