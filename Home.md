@@ -22,6 +22,8 @@
   * [Introduction]()
 * Comparison
   * ListView v.s. RecyclerView
+* SurfaceView
+  * [Introduction]()
 
 [ **Audio** ]
 * [Overview of Android Audio Playback Solutions](https://github.com/Brady31027/Android_Projects/wiki/%5BAudio%5D-Playback-Solution-Overview)
