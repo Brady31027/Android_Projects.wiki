@@ -52,4 +52,4 @@
     * [Native Bars](https://github.com/cobaltians/cobalt/wiki/nativeBars)
   
 * Cordova
-  * [Setup]()
+  * [Setup](https://github.com/Brady31027/Android_Projects/wiki/%5BCordova%5D-Setup)
