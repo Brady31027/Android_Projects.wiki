@@ -1,3 +1,5 @@
+## Cordova
+
 ### Prerequisites
 * Download and install [Node.js](https://nodejs.org/)
   * Open Terminal to check whether the npm command is supported
@@ -19,5 +21,29 @@
 * Open Android Studio and import project from /proj_root/platforms/android/
 * Source code on-the-fly editing
   * Build > Make Project
-* Result
-  * ![screencap](https://github.com/Brady31027/Android_Projects/blob/master/cordova/easylife/screencap/cordova_android.png)
+
+<hr>
+
+## Ionic Cordova
+  
+### Prerequisite
+* Download and install [Node.js](https://nodejs.org/)
+  * Open Terminal to check whether the npm command is supported
+* Install Cordova via the command: **$sudo npm install -g ionic cordova**
+  
+### Create a New Project
+* New a Project
+  * $ionic start easyLife blank
+    * easyLife: project name
+    * blank: tempalte
+* Create Android Environment
+  * $ionic cordova platform add android
+* Open Browser to do Local Simulation
+  * $ionic serve
+* Build Project for Android
+  * $ionic build android
+  
+### Integrate Ionic Cordova into Android Studio
+* Open Android Studio and import project from /proj_root/platforms/android/
+* Source code on-the-fly editing
+  * Build > Make Project
