@@ -51,5 +51,5 @@
   * [Navigation - Page/Activity switch](https://github.com/Brady31027/Android_Projects/wiki/%5BCobalt%5D-Navigation)
     * [Native Bars](https://github.com/cobaltians/cobalt/wiki/nativeBars)
   
-* Cordova
+* Cordova/ Ionic
   * [Setup](https://github.com/Brady31027/Android_Projects/wiki/%5BCordova%5D-Setup)
