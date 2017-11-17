@@ -53,4 +53,4 @@
   
 * Cordova/ Ionic
   * [Setup](https://github.com/Brady31027/Android_Projects/wiki/%5BCordova%5D-Setup)
-  * [Study Roadmap]()
+  * [Study Roadmap](https://github.com/Brady31027/Android_Projects/wiki/%5BCordova%5D%5BIonic%5D-Study-Roadmap)
