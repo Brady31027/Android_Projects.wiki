@@ -1,8 +1,11 @@
 ## Agenda
 * Lazy Loading
 * Add Firebase Support
-
-
+* Push Data to Firebase
+* Query Data from Firebase
+* Edit Data in Firebase
+* Delete Data from Firebase
+  
 ## Lazy Loading
 * Using lazy loading is always a better option according to the best practice
 * We will use bootstrapping home page as an example
@@ -77,10 +80,16 @@
 * Install angular firebase packages
   * $sudo npm install -g firebase angularfire2 
     * Remember to install angular cli first
-      * $sudo npm install -g @angular/cli 
-      * Workaround if the "gyp WARN EACCES user "root" does not have permission to access the dev..." is met
-        * $sudo npm install --unsafe-perm -g @angular/cli
+  
 * Add Angular Firebase module to app.module.ts
   ```typescript
    
   ```
+  
+## Push Data to Firebase
+## Query Data from Firebase
+## Edit Data in Firebase
+## Delete Data from Firebase
+
+## Other References
+* https://github.com/angular/angularfire2/blob/master/docs/ionic/v3.md 
